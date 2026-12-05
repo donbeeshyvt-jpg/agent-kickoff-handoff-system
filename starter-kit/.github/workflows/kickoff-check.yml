@@ -1,0 +1,60 @@
+# 選用的自動檢查（門檻的第三層；設計契約 §11）。
+# 沒有用 GitHub 的專案可以刪掉這個檔；刪了不影響第一層（kh 指令）和第二層（git 的提交檢查、推送檢查）。
+#
+# 做什麼：每一個送到主線的 PR(和推上主線的改動)，在乾淨的機器上
+#   1. 跑一致性檢查 kh check --ci(--ci 會跳過只跟某一台電腦有關的項目，例如電腦標記、這台有沒有裝 git 檢查);
+#   2. kickoff.config.json 的 checks.test 有填就跑測試；checks.lint、checks.build 有填也跑。
+# 任何一步沒過，這個 PR 就是紅的。它不會合併、不會推送、不讀任何金鑰。
+# 主線分支名不是 main 的，改下面兩個 branches。
+name: kickoff-check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 取得程式
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 準備 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+
+      - name: 一致性檢查（kh check --ci）
+        run: node tools/kickoff/kh.mjs check --ci
+
+      - name: 讀設定檔的 checks
+        id: checks
+        run: |
+          node -e '
+            const c = require("./kickoff.config.json").checks || {};
+            const fs = require("fs");
+            for (const k of ["test", "lint", "build"]) fs.appendFileSync(process.env.GITHUB_OUTPUT, k + "=" + (c[k] || "").replace(/\n/g, " ") + "\n");
+          '
+
+      - name: 測試（checks.test）
+        if: steps.checks.outputs.test != ''
+        run: ${{ steps.checks.outputs.test }}
+
+      - name: 程式檢查（checks.lint）
+        if: steps.checks.outputs.lint != ''
+        run: ${{ steps.checks.outputs.lint }}
+
+      - name: 建置（checks.build）
+        if: steps.checks.outputs.build != ''
+        run: ${{ steps.checks.outputs.build }}
+
+      - name: checks.test 還沒填
+        if: steps.checks.outputs.test == ''
+        run: echo "kickoff.config.json 的 checks.test 還沒填,這一次沒有跑測試(版本定位之前一定要填)。"

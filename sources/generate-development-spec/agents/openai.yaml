@@ -1,0 +1,4 @@
+interface:
+  display_name: "完整開發規格書產生器"
+  short_description: "先查證最新技術，再產生可直接實作與驗收的完整工程規格書"
+  default_prompt: "使用 $generate-development-spec 先逐題釐清需求並查證當下技術，再只交付一份可直接給程式代理完整實作的 PROGRAM_SPEC.md。"

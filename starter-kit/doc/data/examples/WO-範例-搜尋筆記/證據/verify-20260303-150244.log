@@ -1,0 +1,45 @@
+# WO-0003 verify
+# 時間：2026-03-03 15:02:44
+# 窗口：engineer-support  電腦：office-pc
+# 指令：npm run check
+# 結束代碼：1
+# commit:7d41e2b  程式範圍 2 個檔  測試範圍 1 個檔
+
+（範例說明：第一次獨立驗收、沒過的輸出檔。副工程師驗收前照使用者會做的事走一遍（十筆裡四筆標題含「會議」，每頁 3 筆，翻到第二頁），看到 total 變成那一頁的筆數，就在 tests/notes/search.test.js 補了一個反例測試「翻到第二頁時 total 還是符合的筆數」，用全套 npm run check 跑；那個測試沒過，工單變 rework。測試計畫原本那一列「total 是符合的筆數，不是全部筆數」（第 10 個）用預設分頁，三筆符合的都在第一頁，所以是過的。為了短，省略了通過的測試。真的檔不加這一段說明，也不手改。）
+
+> check
+> node --test && node tests/lint.mjs
+
+TAP version 13
+（省略：tests/notes/json-file-store.test.js、service.test.js、smoke.test.js 全部 ok）
+# Subtest: 依關鍵字搜尋筆記
+    （省略：第 1 ~ 10 個測試 ok）
+    # Subtest: 翻到第二頁時 total 還是符合的筆數
+    not ok 11 - 翻到第二頁時 total 還是符合的筆數
+      ---
+      duration_ms: 1.07
+      location: 'tests/notes/search.test.js:118:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+
+        1 !== 4
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 4
+      actual: 1
+      operator: 'strictEqual'
+      ...
+    （省略：第 12、13 個測試 ok）
+    1..13
+not ok 4 - 依關鍵字搜尋筆記
+1..4
+# tests 42
+# suites 4
+# pass 41
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 418.2

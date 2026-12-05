@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" role="img" aria-labelledby="t d">
+  <title id="t">七個基本角色：總控在上面看全部、派工；六個角色各管自己的領域</title>
+  <desc id="d">總控、總控助理、開工單規劃師、程式產品經理、主工程師、副工程師、前端工程師，各自負責的事。</desc>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif; fill: #22252B; }
+    .h { font-size: 17px; font-weight: 700; }
+    .id { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 12px; fill: #5B6270; }
+    .b { font-size: 13.5px; }
+    .s { font-size: 12px; fill: #5B6270; }
+    .bus { fill: none; stroke: #B8B2A6; stroke-width: 2; }
+  </style>
+  <rect x="1" y="1" width="958" height="658" rx="18" fill="#FAF8F3" stroke="#E6E1D6" stroke-width="2"/>
+  <text x="32" y="44" font-size="20" font-weight="700">七個基本角色</text>
+  <text x="32" y="68" class="s">每個角色 = 一個窗口（一段獨立的 AI 對話），有自己的技能、人格、交接、記憶四個檔</text>
+
+  <!-- 總控 -->
+  <rect x="250" y="86" width="460" height="118" rx="14" fill="#EAF0FE" stroke="#2563EB" stroke-width="2"/>
+  <rect x="250" y="86" width="8" height="118" rx="4" fill="#2563EB"/>
+  <text x="276" y="116" class="h">總控</text><text x="324" y="116" class="id">control</text>
+  <text x="276" y="142" class="b">・跟你講話，解出你真正要什麼，再決定派給誰</text>
+  <text x="276" y="164" class="b">・收回報時自己看差異、看證據，不聽「我做好了」</text>
+  <text x="276" y="186" class="b">・整合各窗口的分支，問你要不要合併；git 只有它做</text>
+
+  <path class="bus" d="M480 204 V222 M174 222 H786 M174 222 V240 M480 222 V240 M786 222 V240"/>
+  <path class="bus" d="M24 222 H174 M24 222 V532 H32 M936 222 H786 M936 222 V532 H928" stroke-dasharray="4 4"/>
+
+  <!-- 第一排 -->
+  <g>
+    <rect x="32" y="240" width="284" height="190" rx="12" fill="#fff" stroke="#7C3AED" stroke-width="1.5"/>
+    <rect x="32" y="240" width="284" height="6" rx="3" fill="#7C3AED"/>
+    <text x="50" y="274" class="h">總控助理</text><text x="134" y="274" class="id">control-assistant</text>
+    <text x="50" y="302" class="b">・你交代的每一件事記成一筆</text>
+    <text x="50" y="324" class="b">　交辦，盯到做完才結案</text>
+    <text x="50" y="350" class="b">・管所有記憶：共用記憶、</text>
+    <text x="50" y="372" class="b">　每個窗口的交接</text>
+    <text x="50" y="398" class="b">・核對送來的分支是哪台電腦</text>
+    <text x="50" y="418" class="s">不派工、不改程式</text>
+  </g>
+  <g>
+    <rect x="338" y="240" width="284" height="190" rx="12" fill="#fff" stroke="#059669" stroke-width="1.5"/>
+    <rect x="338" y="240" width="284" height="6" rx="3" fill="#059669"/>
+    <text x="356" y="274" class="h">開工單規劃師</text><text x="474" y="274" class="id">planner</text>
+    <text x="356" y="302" class="b">・一次一題訪談，寫出唯一一份</text>
+    <text x="356" y="324" class="b">　規格 PROGRAM_SPEC.md</text>
+    <text x="356" y="350" class="b">・判斷哪些事該做成定期自己跑</text>
+    <text x="356" y="372" class="b">　的迴圈</text>
+    <text x="356" y="398" class="b">・拆成一張張工單和完成路線</text>
+    <text x="356" y="418" class="s">不寫產品程式</text>
+  </g>
+  <g>
+    <rect x="644" y="240" width="284" height="190" rx="12" fill="#fff" stroke="#EA580C" stroke-width="1.5"/>
+    <rect x="644" y="240" width="284" height="6" rx="3" fill="#EA580C"/>
+    <text x="662" y="274" class="h">程式產品經理</text><text x="780" y="274" class="id">product-manager</text>
+    <text x="662" y="302" class="b">・開工前、每張工單批准前</text>
+    <text x="662" y="324" class="b">　先質問，有洞就退回</text>
+    <text x="662" y="350" class="b">・做完挑內部缺陷、美術缺陷、</text>
+    <text x="662" y="372" class="b">　優化建議</text>
+    <text x="662" y="398" class="b">・42 項驗證方法，可派子代理複查</text>
+    <text x="662" y="418" class="s">不改規格、不改程式</text>
+  </g>
+
+  <!-- 第二排 -->
+  <g>
+    <rect x="32" y="448" width="284" height="168" rx="12" fill="#fff" stroke="#DB2777" stroke-width="1.5"/>
+    <rect x="32" y="448" width="284" height="6" rx="3" fill="#DB2777"/>
+    <text x="50" y="482" class="h">主工程師</text><text x="134" y="482" class="id">engineer-lead</text>
+    <text x="50" y="510" class="b">・等測試先「紅」（失敗）才動手</text>
+    <text x="50" y="536" class="b">・只改工單範圍裡的檔，</text>
+    <text x="50" y="558" class="b">　最小變更做到「綠」（通過）</text>
+    <text x="50" y="584" class="b">・更新程式碼地圖和開發紀錄</text>
+    <text x="50" y="604" class="s">不改測試、不自己判定完成</text>
+  </g>
+  <g>
+    <rect x="338" y="448" width="284" height="168" rx="12" fill="#fff" stroke="#CA8A04" stroke-width="1.5"/>
+    <rect x="338" y="448" width="284" height="6" rx="3" fill="#CA8A04"/>
+    <text x="356" y="482" class="h">副工程師</text><text x="440" y="482" class="id">engineer-support</text>
+    <text x="356" y="510" class="b">・先寫一定會失敗的測試</text>
+    <text x="356" y="536" class="b">・實作做完，自己乾淨地重跑一次</text>
+    <text x="356" y="558" class="b">　當獨立驗收</text>
+    <text x="356" y="584" class="b">・出 bug 先重現、找根因再修</text>
+    <text x="356" y="604" class="s">不寫產品實作</text>
+  </g>
+  <g>
+    <rect x="644" y="448" width="284" height="168" rx="12" fill="#fff" stroke="#0891B2" stroke-width="1.5"/>
+    <rect x="644" y="448" width="284" height="6" rx="3" fill="#0891B2"/>
+    <text x="662" y="482" class="h">前端工程師</text><text x="762" y="482" class="id">frontend-engineer</text>
+    <text x="662" y="510" class="b">・介面工單的實作</text>
+    <text x="662" y="536" class="b">・維護設計系統（顏色、字、間距）</text>
+    <text x="662" y="562" class="b">・美術檢查十四個面向</text>
+    <text x="662" y="584" class="b">・開工時問你要不要 UIUX 協助</text>
+    <text x="662" y="604" class="s">自己做的介面不自己判通過</text>
+  </g>
+
+  <text x="480" y="644" text-anchor="middle" class="s">寫的人不驗、驗的人不寫　｜　派工只來自總控　｜　每個角色是自己領域的總控，技能和記憶自己管</text>
+</svg>

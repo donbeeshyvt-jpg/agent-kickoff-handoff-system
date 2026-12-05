@@ -1,0 +1,342 @@
+/*
+  元件：按鈕、表單欄位、提示、清單、狀態區塊、主題切換。
+  只用元件層和語意層的變數。每個元件有哪些狀態、什麼時候用，寫在 docs/DESIGN_SYSTEM.md 第 7 節。
+*/
+
+/* ───────────── 按鈕 ───────────── */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-inline-xs);
+  min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
+  padding-inline: var(--button-padding-inline);
+  border: var(--ref-line-thin) solid transparent;
+  border-radius: var(--button-radius);
+  font-weight: var(--ref-weight-bold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button--primary {
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+}
+
+/*
+  懸停和按下（美術包 09 R09-13、12 R12-08）：每一種都要跟一般狀態分得出來，淺色、深色都一樣。
+  這個基底的門檻：狀態變化（跟一般狀態同一個位置的顏色比）至少 3:1，變化後的字和底至少 4.5:1。
+  只換一點點底色（例：白 → 淺灰，只有 1.19:1）看不出來，所以懸停一律加底線；按下再換一次底色。
+  tests/web/static-check.mjs 的 S05 會照這裡的 :hover / :active 規則，在每種外觀下算這兩個數字。
+*/
+.button--primary:hover {
+  background: var(--button-primary-bg-hover);
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* 主要按鈕按下：反過來（淺底主色字 / 深底主色字）+ 主色的框，跟一般和懸停都分得開 */
+.button--primary:active {
+  background: var(--button-primary-bg-active);
+  color: var(--button-primary-text-active);
+  border-color: var(--button-primary-border-active);
+}
+
+.button--secondary {
+  background: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  border-color: var(--button-secondary-border);
+}
+
+.button--secondary:hover {
+  background: var(--button-secondary-bg-hover);
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
+.button--secondary:active {
+  background: var(--button-secondary-bg-active);
+  color: var(--button-secondary-text-active);
+}
+
+/* 停用：看得出不能按（不只靠顏色：游標也變），但不要求對比 */
+.button:disabled,
+.button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* 一組按鈕（例：切換清單的狀態）；被選的那一個用 aria-pressed 標，樣式跟著它 */
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-stack-sm);
+  /* fieldset 瀏覽器預設左右有 2px 的外距，歸零才會跟上下的內容對齊 */
+  margin: 0 0 var(--space-stack-md);
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+/* 一組切換按鈕（清單樣子、外觀）裡的按鈕：高度照樣 44px，左右內距小一點 */
+.button-group .button,
+.theme-switch .button {
+  padding-inline: var(--button-padding-inline-compact);
+}
+
+.button-group legend {
+  margin-block-end: var(--space-stack-sm);
+  padding: 0;
+  font-weight: var(--ref-weight-bold);
+}
+
+/* 被選的：不用主要按鈕的填色（一個畫面只有一個主要按鈕）；框加粗成兩倍、字和框換主色、前面加「✓」 */
+.button[aria-pressed="true"] {
+  background: var(--button-selected-bg);
+  color: var(--button-selected-text);
+  border-color: var(--button-selected-border);
+  box-shadow: inset 0 0 0 var(--ref-line-thin) var(--button-selected-border);
+}
+
+/* 被選的不只靠顏色：前面加一個勾 */
+.button[aria-pressed="true"]::before {
+  content: "✓";
+}
+
+/* ───────────── 表單欄位 ───────────── */
+.form {
+  max-inline-size: var(--measure);
+}
+
+.field {
+  margin-block-end: var(--space-stack-md);
+}
+
+/* 標籤在欄位上方；選填的在標籤後面寫「（選填）」，不用星號 */
+.field__label {
+  display: block;
+  font-weight: var(--ref-weight-bold);
+}
+
+.field__hint {
+  display: block;
+  margin-block-start: var(--space-stack-xs);
+  color: var(--field-hint-text);
+  font-size: var(--font-size-small);
+}
+
+.field__error {
+  display: block;
+  margin-block-start: var(--space-stack-xs);
+  color: var(--field-error-text);
+  font-weight: var(--ref-weight-bold);
+}
+
+/* 錯誤訊息前面加一個記號，不只靠紅色 */
+.field__error:not(:empty)::before {
+  content: "✕ ";
+}
+
+.field__input {
+  display: block;
+  inline-size: 100%;
+  min-block-size: var(--target-min);
+  margin-block-start: var(--space-stack-sm);
+  padding: var(--field-padding);
+  background: var(--field-bg);
+  color: var(--field-text);
+  border: var(--field-border-width) solid var(--field-border);
+  border-radius: var(--field-radius);
+}
+
+/* 一行的文字框和下拉選單：高度固定成跟按鈕一樣（44px）。
+   不固定的話，文字框照行高撐到 58px、下拉選單 51px(瀏覽器不讓下拉選單吃行高)，兩個並排就不一樣高 */
+input.field__input,
+select.field__input {
+  block-size: var(--target-min);
+  padding-block: 0;
+  line-height: var(--line-height-heading);
+}
+
+textarea.field__input {
+  min-block-size: calc(var(--target-min) * 3);
+  resize: vertical;
+}
+
+/* 出錯的欄位：框變粗、換成錯誤色（粗細不同，不只靠顏色） */
+.field__input[aria-invalid="true"] {
+  border-color: var(--field-border-invalid);
+  border-width: var(--field-border-invalid-width);
+}
+
+.field__counter {
+  display: block;
+  margin-block-start: var(--space-stack-xs);
+  color: var(--field-hint-text);
+  font-size: var(--font-size-small);
+}
+
+.field__counter[data-over="true"] {
+  color: var(--field-error-text);
+  font-weight: var(--ref-weight-bold);
+}
+
+/* ───────────── 提示（錯誤摘要、成功、提醒）───────────── */
+.alert {
+  margin-block: 0 var(--space-stack-md);
+  padding: var(--alert-padding);
+  border-inline-start: var(--alert-accent-width) solid;
+  border-radius: var(--alert-radius);
+  max-inline-size: var(--measure);
+}
+
+.alert:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.alert__title {
+  margin: 0 0 var(--space-stack-sm);
+  font-size: var(--font-size-body);
+}
+
+.alert > :last-child {
+  margin-block-end: 0;
+}
+
+.alert--error {
+  background: var(--alert-error-bg);
+  color: var(--alert-error-text);
+  border-color: var(--alert-error-border);
+}
+
+.alert--error a {
+  color: inherit;
+}
+
+.alert--success {
+  background: var(--alert-success-bg);
+  color: var(--alert-success-text);
+  border-color: var(--alert-success-border);
+}
+
+.alert--warning {
+  background: var(--alert-warning-bg);
+  color: var(--alert-warning-text);
+  border-color: var(--alert-warning-border);
+}
+
+/* ───────────── 清單（卡片式）───────────── */
+.note-list {
+  display: grid;
+  gap: var(--space-stack-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* 跟狀態區塊、表單、提示同一個寬度：切換清單的樣子時，右邊緣不會跳 */
+  max-inline-size: var(--measure);
+}
+
+.note-list li + li {
+  margin-block-start: 0;
+}
+
+.note-card {
+  padding: var(--card-padding);
+  background: var(--card-bg);
+  border: var(--ref-line-thin) solid var(--card-border);
+  border-radius: var(--card-radius);
+}
+
+.note-card__title {
+  margin: 0;
+  font-size: var(--font-size-h3);
+}
+
+.note-card__meta {
+  margin: var(--space-stack-xs) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.note-card__body {
+  margin: var(--space-stack-sm) 0 0;
+  white-space: pre-line;
+}
+
+/* ───────────── 狀態區塊（載入中 / 空的 / 錯誤 / 有資料）───────────── */
+.state-panel {
+  padding: var(--state-panel-padding);
+  background: var(--state-panel-bg);
+  color: var(--state-panel-text);
+  border-radius: var(--card-radius);
+  max-inline-size: var(--measure);
+}
+
+.state-panel > :last-child {
+  margin-block-end: 0;
+}
+
+.state-panel__title {
+  margin: 0 0 var(--space-stack-sm);
+  font-size: var(--font-size-h3);
+}
+
+/* 載入中的指示：一個轉圈 + 一句在做什麼。轉圈只在沒有要求減少動態時才轉 */
+.spinner {
+  display: inline-block;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  margin-inline-end: var(--space-inline-xs);
+  vertical-align: -0.2em;
+  border: var(--ref-line-thick) solid var(--color-border);
+  border-block-start-color: var(--color-action);
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: spin 0.9s linear infinite;
+  }
+
+  .button {
+    transition: background-color var(--motion-feedback), border-color var(--motion-feedback), color var(--motion-feedback);
+  }
+
+  .alert {
+    animation: fade-in var(--motion-enter);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ───────────── 主題切換（三選一：跟著系統 / 淺色 / 深色）───────────── */
+.theme-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-stack-sm);
+}
+
+.theme-switch__label {
+  font-weight: var(--ref-weight-bold);
+}
+
+/* 沒有程式時這一組用不了，藏起來（由 app.js 打開） */
+[data-needs-js][hidden] {
+  display: none;
+}

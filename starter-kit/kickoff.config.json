@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "project": { "name": "專案顯示名稱", "slug": "project-slug" },
+  "phase": "kickoff",
+  "docMode": "same-repo",
+  "mainBranch": "main",
+  "branchPrefix": "work",
+  "paths": { "src": ["src"], "tests": ["tests"], "ui": [] },
+  "checks": { "test": "", "build": "", "lint": "" },
+  "agentTools": [],
+  "modelTiers": { "strong": "", "mid": "", "light": "" },
+  "windows": [
+    { "id": "control", "name": "總控", "canEdit": ["docs/**", "AGENTS.md", "kickoff.config.json", "doc/data/work-orders/**", "doc/data/**/README.md", "doc/data/specs/開工訪談.md"], "git": true, "personas": [1, 2, 11], "requiredReads": ["doc/skills/_shared/人格/00-分流與旗標.md"], "tier": "mid" },
+    { "id": "control-assistant", "name": "總控助理", "canEdit": ["docs/CONTROL_NOTES.md", "doc/skills/README.md", "doc/skills/_shared/**", "doc/_設備.md", "doc/_基準.md", "doc/_logs/**", "doc/_大檔案索引.md", "doc/secrets/**"], "git": false, "personas": [3, 12], "requiredReads": [], "tier": "mid" },
+    { "id": "planner", "name": "開工單規劃師", "canEdit": [".spec-work/**", "docs/features/**", "docs/loops/**", "docs/REQUIREMENTS.md", "docs/ARCHITECTURE.md", "docs/DECISION_LOG.md", "docs/DEV_METHOD.md", "doc/data/work-orders/**", "doc/data/specs/**"], "git": false, "personas": [4, 5, 6], "requiredReads": ["doc/skills/planner/規格包/00-索引與總流程.md", "doc/skills/planner/迴圈包/00-索引與判定.md", "doc/skills/_shared/人格/00-分流與旗標.md"], "tier": "strong" },
+    { "id": "product-manager", "name": "程式產品經理", "canEdit": ["doc/data/reviews/**", "doc/data/design/reviews/**", "docs/PRODUCT_REVIEW.md"], "git": false, "personas": [8, 10], "requiredReads": ["doc/skills/product-manager/驗證包/00-索引.md"], "tier": "strong" },
+    { "id": "engineer-lead", "name": "主工程師", "canEdit": ["src/**", "docs/CODE_INDEX.md", "docs/DEV_LOG.md", "docs/DECISION_LOG.md"], "git": false, "personas": [7, 9], "requiredReads": [], "tier": "mid" },
+    { "id": "engineer-support", "name": "副工程師", "canEdit": ["tests/**", "docs/TEST_REPORT.md", "docs/SELF_CHECK.md", "doc/data/test-evidence/**"], "git": false, "personas": [8, 10, 9], "requiredReads": [], "tier": "mid" },
+    { "id": "frontend-engineer", "name": "前端工程師", "canEdit": ["src/**", "docs/DESIGN_SYSTEM.md", "docs/CODE_INDEX.md", "docs/DEV_LOG.md", "docs/DECISION_LOG.md", "doc/data/design/**", "doc/data/reviews/**/美術檢查.md"], "git": false, "personas": [7, 5, 9], "requiredReads": ["doc/skills/frontend-engineer/美術包/00-索引與流程.md"], "tier": "mid" }
+  ],
+  "rules": {
+    "gitWindows": ["control"],
+    "receiveWindows": ["control"],
+    "mainProtected": true,
+    "requireOrderForSrc": true,
+    "tddGate": true,
+    "specGate": true,
+    "allowLiteSpec": false,
+    "loopGate": true,
+    "dispatchGate": true,
+    "readGate": true,
+    "claimHours": 8,
+    "pmGate": true,
+    "uiGate": true,
+    "todoGate": true,
+    "autoPushNotes": true,
+    "bigFileMB": 50,
+    "noSimplifiedChinese": true
+  },
+  "optional": {
+    "discord": false,
+    "age": false,
+    "cloud": { "enabled": false, "backend": "folder", "remote": "" }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "{{PROJECT_SLUG}}",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lint": "node tests/lint.mjs",
+    "check": "node --test && node tests/lint.mjs",
+    "build": "node -e \"console.log('這個基底是純 Node、不需要建置。專案有建置步驟時，改這一行，並同步 kickoff.config.json 的 checks.build 和 docs/DEV_METHOD.md 第 3 節。')\""
+  }
+}

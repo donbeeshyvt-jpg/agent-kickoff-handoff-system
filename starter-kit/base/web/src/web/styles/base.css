@@ -1,0 +1,261 @@
+/*
+  基本樣式：重設、排版、版面、焦點、減少動態。
+  只用 tokens.css 的語意層和元件層變數，不寫色碼、不寫刻度以外的間距。
+  依據（數字從哪裡來）寫在 docs/DESIGN_SYSTEM.md 第 5、6 節。
+*/
+
+/* ───────────── 重設 ───────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* 不鎖字級：使用者在瀏覽器設的字級照樣有效（rem 都是跟著它） */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  /* 中文不用兩端對齊、不縮排；用段距分段 */
+  text-align: start;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* ───────────── 排版 ───────────── */
+h1,
+h2,
+h3 {
+  line-height: var(--line-height-heading);
+  font-weight: var(--ref-weight-bold);
+  margin-block: 0;
+  text-wrap: balance; /* 新近可用；不支援的瀏覽器照一般換行，不影響閱讀 */
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  /* 標題上方的空白至少是下方的 1.5 倍，讓標題貼近它帶的內容 */
+  margin-block-start: var(--space-stack-xl);
+  margin-block-end: var(--space-stack-md);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+  margin-block-start: var(--space-stack-lg);
+  margin-block-end: var(--space-stack-sm);
+}
+
+p,
+ul,
+ol {
+  margin-block: 0 var(--space-stack-md);
+  max-inline-size: var(--measure);
+}
+
+li + li {
+  margin-block-start: var(--space-stack-sm);
+}
+
+a {
+  color: var(--color-link);
+  /* 連結不只靠顏色：一律有底線 */
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: var(--ref-line-thick);
+}
+
+code {
+  font-family: var(--font-code);
+  font-size: 0.95em;
+}
+
+.lead {
+  font-size: var(--font-size-lead);
+}
+
+.small {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+/* 只給螢幕報讀器念的字（看不見，但讀得到） */
+.visually-hidden {
+  position: absolute !important;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ───────────── 版面 ───────────── */
+.page {
+  inline-size: min(100% - 2 * var(--space-gutter), var(--measure-wide));
+  margin-inline: auto;
+}
+
+@media (width >= 48em) {
+  .page {
+    inline-size: min(100% - 2 * var(--space-gutter-wide), var(--measure-wide));
+  }
+}
+
+.site-header {
+  border-block-end: var(--ref-line-thin) solid var(--color-border-subtle);
+  background: var(--color-surface);
+}
+
+.site-header .page {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-stack-sm) var(--space-stack-md);
+  padding-block: var(--space-inset-sm);
+}
+
+.site-name {
+  margin: 0;
+  font-weight: var(--ref-weight-bold);
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-stack-sm) var(--space-stack-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav li + li {
+  margin-block-start: 0;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+}
+
+main {
+  padding-block: var(--space-stack-lg) var(--space-stack-xl);
+}
+
+/*
+  按「跳到主要內容」之後，main 會拿到焦點（它有 tabindex="-1"，只是跳過去的目標，不是可以操作的東西）。
+  - 滑鼠點、或程式把焦點移過來：不畫外框（main:focus）。
+  - 用鍵盤跳過來（瀏覽器判斷成 :focus-visible）：畫一圈外框，讓人看得出跳到哪裡了。
+    外框往內縮（負的 outline-offset），窄螢幕時 main 跟畫面一樣寬，往外畫會超出畫面左右兩邊。
+*/
+main:focus {
+  outline: none;
+}
+
+main:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.site-footer {
+  border-block-start: var(--ref-line-thin) solid var(--color-border-subtle);
+  padding-block: var(--space-stack-lg);
+  color: var(--color-text-muted);
+}
+
+.stack > * + * {
+  margin-block-start: var(--space-stack-md);
+}
+
+/* ───────────── 焦點 ───────────── */
+/* 用鍵盤操作時一定看得到焦點：實線外框、畫在元件外面、跟背景對比至少 3:1(對比由 static-check 檢查) */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* 黏在上方的東西不能把拿到焦點的元件整個蓋住：捲動時留出空間 */
+html {
+  scroll-padding-block-start: var(--space-stack-xl);
+}
+
+/* 跳到主要內容的連結：平常在畫面外，拿到焦點時出現在左上角 */
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--space-gutter);
+  inset-block-start: var(--space-stack-sm);
+  z-index: 10;
+  padding: var(--space-inset-sm) var(--space-inset-md);
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  border-radius: var(--button-radius);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ───────────── 動效 ───────────── */
+/* 裝飾性的動效只寫在「沒有要求減少動態」裡面；要求減少動態的人和不支援的瀏覽器拿到的是靜態版 */
+@media (prefers-reduced-motion: no-preference) {
+  .skip-link {
+    transition: transform var(--motion-enter);
+  }
+
+  a {
+    transition: text-decoration-thickness var(--motion-feedback);
+  }
+}
+
+/* 保險：就算別處寫了動畫，要求減少動態時一律關掉 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ───────────── 高對比 / 強制色彩模式 ───────────── */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}

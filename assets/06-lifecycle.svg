@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-labelledby="t d">
+  <title id="t">從開工到持續維護：開工九個階段，之後每張工單走一圈，可以加上定期自己跑的迴圈</title>
+  <desc id="d">上面是開工的九個階段，金色是要你親口同意的。下面是正式運作後一張工單走一圈的八站，每一圈結束交接和記憶寫回檔案。</desc>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif; fill: #22252B; }
+    .h { font-size: 17px; font-weight: 700; }
+    .st { font-size: 14px; font-weight: 700; }
+    .num { font-size: 11px; font-weight: 700; fill: #5B6270; }
+    .b { font-size: 13.5px; }
+    .s { font-size: 12px; fill: #5B6270; }
+    .line { fill: none; stroke: #B8B2A6; stroke-width: 2; }
+    .stage { fill: #fff; stroke: #B8B2A6; stroke-width: 1.2; }
+    .you { fill: #FFF7E0; stroke: #D99A00; stroke-width: 2; }
+    .stn { fill: #fff; stroke: #2563EB; stroke-width: 1.5; }
+  </style>
+  <rect x="1" y="1" width="958" height="478" rx="18" fill="#FAF8F3" stroke="#E6E1D6" stroke-width="2"/>
+  <text x="32" y="44" font-size="20" font-weight="700">從開工到持續維護</text>
+  <text x="32" y="68" class="s">開工只走一次；之後每一張工單都走同一圈。金色 = 一定要你親口同意</text>
+
+  <!-- 開工九階段 -->
+  <text x="32" y="102" class="h">開工：九個階段</text>
+  <path class="line" d="M78 160 H886"/>
+  <g>
+    <rect class="stage" x="32" y="122" width="92" height="76" rx="10"/><text x="44" y="140" class="num">0</text><text x="78" y="164" text-anchor="middle" class="st">探測</text><text x="78" y="184" text-anchor="middle" class="s">只看不改</text>
+    <rect class="stage" x="133" y="122" width="92" height="76" rx="10"/><text x="145" y="140" class="num">1</text><text x="179" y="164" text-anchor="middle" class="st">開工訪談</text><text x="179" y="184" text-anchor="middle" class="s">一次問一題</text>
+    <rect class="stage" x="234" y="122" width="92" height="76" rx="10"/><text x="246" y="140" class="num">2</text><text x="280" y="164" text-anchor="middle" class="st">補齊開工包</text><text x="280" y="184" text-anchor="middle" class="s">裝好檢查</text>
+    <rect class="stage" x="335" y="122" width="92" height="76" rx="10"/><text x="347" y="140" class="num">3</text><text x="381" y="164" text-anchor="middle" class="st">專案規劃</text><text x="381" y="184" text-anchor="middle" class="s">規格、工單</text>
+    <rect class="stage" x="436" y="122" width="92" height="76" rx="10"/><text x="448" y="140" class="num">4</text><text x="482" y="164" text-anchor="middle" class="st">開工前質問</text><text x="482" y="184" text-anchor="middle" class="s">產品經理挑洞</text>
+    <rect class="you" x="537" y="122" width="92" height="76" rx="10"/><text x="549" y="140" class="num">5</text><text x="583" y="164" text-anchor="middle" class="st">你確認</text><text x="583" y="184" text-anchor="middle" class="s">照這樣做嗎</text>
+    <rect class="you" x="638" y="122" width="92" height="76" rx="10"/><text x="650" y="140" class="num">6</text><text x="684" y="164" text-anchor="middle" class="st">設備綁定</text><text x="684" y="184" text-anchor="middle" class="s">定主電腦</text>
+    <rect class="you" x="739" y="122" width="92" height="76" rx="10"/><text x="751" y="140" class="num">7</text><text x="785" y="164" text-anchor="middle" class="st">版本定位</text><text x="785" y="184" text-anchor="middle" class="s">正式運作</text>
+    <rect class="stage" x="840" y="122" width="92" height="76" rx="10"/><text x="852" y="140" class="num">8</text><text x="886" y="164" text-anchor="middle" class="st">開窗口</text><text x="886" y="184" text-anchor="middle" class="s">第一張試跑</text>
+  </g>
+  <circle r="5" fill="#2563EB"><animateMotion dur="6s" repeatCount="indefinite" path="M78 208 H886"/></circle>
+
+  <!-- 正式運作：一圈 -->
+  <text x="32" y="250" class="h">正式運作：一張工單走一圈</text>
+  <path id="loop" class="line" d="M135 290 H545 A75 75 0 0 1 545 440 H135 A75 75 0 0 1 135 290 Z" stroke="#C7D5FB" stroke-width="3"/>
+  <circle r="6" fill="#2563EB"><animateMotion dur="10s" repeatCount="indefinite" path="M135 290 H545 A75 75 0 0 1 545 440 H135 A75 75 0 0 1 135 290 Z"/></circle>
+  <g>
+    <rect class="you" x="86" y="275" width="108" height="30" rx="15"/><text x="140" y="295" text-anchor="middle" class="b">你提需求</text>
+    <rect class="stn" x="212" y="275" width="108" height="30" rx="15"/><text x="266" y="295" text-anchor="middle" class="b">規劃師開單</text>
+    <rect class="you" x="338" y="275" width="108" height="30" rx="15"/><text x="392" y="295" text-anchor="middle" class="b">質問・你批准</text>
+    <rect class="stn" x="464" y="275" width="108" height="30" rx="15"/><text x="518" y="295" text-anchor="middle" class="b">先紅後綠</text>
+    <rect class="stn" x="464" y="425" width="108" height="30" rx="15"/><text x="518" y="445" text-anchor="middle" class="b">驗收・複查</text>
+    <rect class="you" x="338" y="425" width="108" height="30" rx="15"/><text x="392" y="445" text-anchor="middle" class="b">你收下</text>
+    <rect class="you" x="212" y="425" width="108" height="30" rx="15"/><text x="266" y="445" text-anchor="middle" class="b">你同意合併</text>
+    <rect class="stn" x="86" y="425" width="108" height="30" rx="15"/><text x="140" y="445" text-anchor="middle" class="b">交接寫回檔案</text>
+  </g>
+  <text x="340" y="358" text-anchor="middle" class="b">每一圈結束，進度、交接、記憶都寫回檔案</text>
+  <text x="340" y="382" text-anchor="middle" class="s">下一圈換了對話、換了 AI、換了電腦，一樣從檔案接著做</text>
+
+  <!-- 迴圈 -->
+  <rect x="664" y="270" width="264" height="186" rx="14" fill="#fff" stroke="#059669" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="684" y="300" class="h">可選：定期自己跑的迴圈</text>
+  <text x="684" y="328" class="b">有些事不是做一次就好</text>
+  <text x="684" y="350" class="b">（例：定期跑檢查、追文件</text>
+  <text x="684" y="372" class="b">　和程式有沒有脫節）</text>
+  <text x="684" y="400" class="b">規劃師判定哪些該做成迴圈</text>
+  <text x="684" y="426" class="b">上線、放更多權限都要你同意</text>
+  <text x="684" y="446" class="s">沒有排程工具就列成手動重跑清單</text>
+</svg>

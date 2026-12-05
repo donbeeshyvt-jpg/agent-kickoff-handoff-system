@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="t d">
+  <title id="t">全貌：你只跟總控講話，總控派工給各角色窗口，各窗口的成果走分支回到總控，你點頭才合進主線</title>
+  <desc id="d">左邊是你，中間是總控和六個角色窗口，右邊是分支整合和主線，底下是存在專案檔案裡的記憶。</desc>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif; fill: #22252B; }
+    .sub { fill: #5B6270; font-size: 12px; }
+    .lbl { font-size: 15px; font-weight: 700; }
+    .small { font-size: 12px; fill: #5B6270; }
+    .line { fill: none; stroke: #B8B2A6; stroke-width: 2; }
+    .dot { fill: #2563EB; }
+    .dot2 { fill: #374151; }
+    @media (prefers-reduced-motion: reduce) { .dot, .dot2 { display: none; } }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#B8B2A6"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="598" rx="18" fill="#FAF8F3" stroke="#E6E1D6" stroke-width="2"/>
+  <text x="32" y="44" font-size="20" font-weight="700">一個總控，帶幾個各管各的 AI 窗口</text>
+  <text x="32" y="68" class="sub">藍點：派出去的工作；灰點：你點頭之後才合進主線</text>
+
+  <!-- 連線（點會在線上跑，進到卡片後面會被卡片蓋住） -->
+  <path class="line" d="M108 300 H150" marker-end="url(#ah)"/>
+  <g class="line">
+    <path d="M290 300 C325 300 325 126 360 126"/><path d="M290 300 C325 300 325 192 360 192"/>
+    <path d="M290 300 C325 300 325 258 360 258"/><path d="M290 300 C325 300 325 324 360 324"/>
+    <path d="M290 300 C325 300 325 390 360 390"/><path d="M290 300 C325 300 325 456 360 456"/>
+    <path d="M560 126 H596"/><path d="M560 192 H596"/><path d="M560 258 H596"/><path d="M560 324 H596"/><path d="M560 390 H596"/><path d="M560 456 H596"/>
+    <path d="M686 126 C730 126 730 205 770 205"/><path d="M686 192 C730 192 730 205 770 205"/><path d="M686 258 C730 258 730 205 770 205"/>
+    <path d="M686 324 C730 324 730 205 770 205"/><path d="M686 390 C730 390 730 205 770 205"/><path d="M686 456 C730 456 730 205 770 205"/>
+  </g>
+  <path class="line" d="M850 240 V290" marker-end="url(#ah)"/>
+  <path class="line" d="M850 340 V388" marker-end="url(#ah)"/>
+
+  <!-- 會動的點（畫在卡片下面） -->
+  <circle class="dot" r="6"><animateMotion dur="1.2s" repeatCount="indefinite" path="M108 300 H150"/></circle>
+  <circle class="dot" r="5"><animateMotion dur="4.2s" begin="0s" repeatCount="indefinite" path="M290 300 C325 300 325 126 360 126 H686 C730 126 730 205 770 205"/></circle>
+  <circle class="dot" r="5"><animateMotion dur="4.2s" begin="0.7s" repeatCount="indefinite" path="M290 300 C325 300 325 192 360 192 H686 C730 192 730 205 770 205"/></circle>
+  <circle class="dot" r="5"><animateMotion dur="4.2s" begin="1.4s" repeatCount="indefinite" path="M290 300 C325 300 325 258 360 258 H686 C730 258 730 205 770 205"/></circle>
+  <circle class="dot" r="5"><animateMotion dur="4.2s" begin="2.1s" repeatCount="indefinite" path="M290 300 C325 300 325 324 360 324 H686 C730 324 730 205 770 205"/></circle>
+  <circle class="dot" r="5"><animateMotion dur="4.2s" begin="2.8s" repeatCount="indefinite" path="M290 300 C325 300 325 390 360 390 H686 C730 390 730 205 770 205"/></circle>
+  <circle class="dot" r="5"><animateMotion dur="4.2s" begin="3.5s" repeatCount="indefinite" path="M290 300 C325 300 325 456 360 456 H686 C730 456 730 205 770 205"/></circle>
+  <circle class="dot2" r="6"><animateMotion dur="2.4s" repeatCount="indefinite" path="M850 240 V420"/></circle>
+
+  <!-- 你 -->
+  <circle cx="70" cy="300" r="38" fill="#22252B"/>
+  <text x="70" y="306" text-anchor="middle" font-size="18" font-weight="700" style="fill:#fff">你</text>
+  <text x="70" y="362" text-anchor="middle" class="small">只跟總控講</text>
+
+  <!-- 總控 -->
+  <rect x="150" y="255" width="140" height="90" rx="12" fill="#EAF0FE" stroke="#2563EB" stroke-width="2"/>
+  <text x="220" y="292" text-anchor="middle" class="lbl">總控</text>
+  <text x="220" y="314" text-anchor="middle" class="small">派工・核對</text>
+  <text x="220" y="331" text-anchor="middle" class="small">問你要不要合併</text>
+
+  <!-- 六個角色窗口 -->
+  <g>
+    <rect x="360" y="104" width="200" height="44" rx="10" fill="#F3EEFE" stroke="#7C3AED" stroke-width="1.5"/>
+    <text x="376" y="125" class="lbl" font-size="14">總控助理</text><text x="376" y="141" class="small">記住你交代的每件事</text>
+    <rect x="360" y="170" width="200" height="44" rx="10" fill="#E8F6F0" stroke="#059669" stroke-width="1.5"/>
+    <text x="376" y="191" class="lbl" font-size="14">開工單規劃師</text><text x="376" y="207" class="small">規格、拆成工單</text>
+    <rect x="360" y="236" width="200" height="44" rx="10" fill="#FDEFE7" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="376" y="257" class="lbl" font-size="14">程式產品經理</text><text x="376" y="273" class="small">先質問、最後挑缺陷</text>
+    <rect x="360" y="302" width="200" height="44" rx="10" fill="#FCEBF3" stroke="#DB2777" stroke-width="1.5"/>
+    <text x="376" y="323" class="lbl" font-size="14">主工程師</text><text x="376" y="339" class="small">照工單寫程式</text>
+    <rect x="360" y="368" width="200" height="44" rx="10" fill="#FBF3DD" stroke="#CA8A04" stroke-width="1.5"/>
+    <text x="376" y="389" class="lbl" font-size="14">副工程師</text><text x="376" y="405" class="small">先寫測試、再獨立驗收</text>
+    <rect x="360" y="434" width="200" height="44" rx="10" fill="#E4F4F8" stroke="#0891B2" stroke-width="1.5"/>
+    <text x="376" y="455" class="lbl" font-size="14">前端工程師</text><text x="376" y="471" class="small">做介面、美術檢查</text>
+  </g>
+  <text x="460" y="94" text-anchor="middle" class="small">每個窗口 = 一段獨立的 AI 對話</text>
+
+  <!-- 分支 -->
+  <g font-size="12">
+    <rect x="596" y="113" width="90" height="26" rx="13" fill="#fff" stroke="#B8B2A6"/><text x="641" y="131" text-anchor="middle" class="small">分支</text>
+    <rect x="596" y="179" width="90" height="26" rx="13" fill="#fff" stroke="#B8B2A6"/><text x="641" y="197" text-anchor="middle" class="small">分支</text>
+    <rect x="596" y="245" width="90" height="26" rx="13" fill="#fff" stroke="#B8B2A6"/><text x="641" y="263" text-anchor="middle" class="small">分支</text>
+    <rect x="596" y="311" width="90" height="26" rx="13" fill="#fff" stroke="#B8B2A6"/><text x="641" y="329" text-anchor="middle" class="small">分支</text>
+    <rect x="596" y="377" width="90" height="26" rx="13" fill="#fff" stroke="#B8B2A6"/><text x="641" y="395" text-anchor="middle" class="small">分支</text>
+    <rect x="596" y="443" width="90" height="26" rx="13" fill="#fff" stroke="#B8B2A6"/><text x="641" y="461" text-anchor="middle" class="small">分支</text>
+  </g>
+
+  <!-- 整合、你點頭、主線 -->
+  <rect x="770" y="170" width="160" height="70" rx="12" fill="#EAF0FE" stroke="#2563EB" stroke-width="2"/>
+  <text x="850" y="200" text-anchor="middle" class="lbl">總控整合</text>
+  <text x="850" y="222" text-anchor="middle" class="small">看差異、看證據</text>
+  <rect x="770" y="290" width="160" height="50" rx="25" fill="#FFF7E0" stroke="#D99A00" stroke-width="2"/>
+  <text x="850" y="320" text-anchor="middle" class="lbl" font-size="14">你說「可以」</text>
+  <rect x="770" y="388" width="160" height="60" rx="12" fill="#374151"/>
+  <text x="850" y="414" text-anchor="middle" class="lbl" style="fill:#fff">主線 main</text>
+  <text x="850" y="434" text-anchor="middle" font-size="12" style="fill:#D1D5DB">只進不改</text>
+
+  <!-- 記憶層 -->
+  <rect x="32" y="506" width="896" height="70" rx="12" fill="#fff" stroke="#B8B2A6" stroke-dasharray="6 5"/>
+  <text x="52" y="533" class="lbl" font-size="14">記憶全部寫在專案的檔案裡，不放在對話裡</text>
+  <text x="52" y="558" class="small">AGENTS.md：規矩　　docs/：專案現況、交接、批准　　doc/skills/：每個角色的技能、交接、記憶　　doc/data/：工單和測試證據</text>
+</svg>

@@ -1,0 +1,55 @@
+{
+  "說明": "每一筆是一家 AI 工具：id(工具代號)、name(顯示名稱)、shell(薄殼入口檔的路徑；null = 這一家本來就會自己讀 AGENTS.md，不需要薄殼)、content(薄殼的內容，一行一個字串)、note(補充)、memory(選填：這一家的本機記憶資料夾在哪)。只收查證過「會自動讀哪個檔」的工具；依據是技能的 sources/研究/各家AI工具_HOOK與入口檔.md(查證日期 2026-11-19)。要加一家，加一筆就好，不用改程式。",
+  "agents": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "shell": "CLAUDE.md",
+      "content": [
+        "@AGENTS.md",
+        "",
+        "先讀 `AGENTS.md`，規矩全在那裡；這個檔不寫任何規矩。",
+        "第一件事：`node tools/kickoff/kh.mjs window claim <你的窗口 id> --window <你的窗口 id>`，把印出來的開工簡報讀完。",
+        "對話被壓縮或接續之後，再跑一次同一條指令。"
+      ],
+      "note": "專案裡有 CLAUDE.md 時它只讀 CLAUDE.md，所以薄殼第一行用 @AGENTS.md 把規矩帶進來。",
+      "memory": { "home": "~/.claude", "homeEnv": "KICKOFF_CLAUDE_HOME", "path": "projects/{root-dashed}/memory" }
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "shell": "GEMINI.md",
+      "content": [
+        "@./AGENTS.md",
+        "",
+        "先讀 `AGENTS.md`，規矩全在那裡；這個檔不寫任何規矩。",
+        "第一件事：`node tools/kickoff/kh.mjs window claim <你的窗口 id> --window <你的窗口 id>`，把印出來的開工簡報讀完。",
+        "對話被壓縮或接續之後，再跑一次同一條指令。"
+      ],
+      "note": "預設只讀 GEMINI.md；薄殼第一行用 @./AGENTS.md 引入。"
+    },
+    {
+      "id": "aider",
+      "name": "Aider",
+      "shell": ".aider.conf.yml",
+      "content": [
+        "# 先讀 AGENTS.md，規矩全在那裡；這個檔不寫任何規矩。",
+        "# 第一件事：node tools/kickoff/kh.mjs window claim <你的窗口 id> --window <你的窗口 id>",
+        "read: [AGENTS.md]"
+      ],
+      "note": "它不會自動讀任何指示檔，要用設定檔的 read 把 AGENTS.md 固定帶進去。它預設提交時會跳過 git 檢查：啟動時要加 --git-commit-verify，提交檢查才會跑。"
+    },
+    { "id": "codex", "name": "OpenAI Codex CLI", "shell": null, "note": "本來就會讀 AGENTS.md，不需要薄殼。" },
+    { "id": "cursor", "name": "Cursor(編輯器和 CLI)", "shell": null, "note": "本來就會讀 AGENTS.md，不需要薄殼。" },
+    { "id": "antigravity", "name": "Antigravity(App / IDE / CLI)", "shell": null, "note": "本來就會讀 AGENTS.md，不需要薄殼。" },
+    { "id": "copilot", "name": "GitHub Copilot(CLI、cloud agent、VS Code agent mode)", "shell": null, "note": "本來就會讀 AGENTS.md，不需要薄殼。" },
+    { "id": "devin", "name": "Devin Desktop / Devin CLI(原 Windsurf)", "shell": null, "note": "本來就會讀 AGENTS.md，不需要薄殼。" },
+    { "id": "cline", "name": "Cline", "shell": null, "note": "本來就會讀 AGENTS.md，不需要薄殼。" },
+    { "id": "opencode", "name": "opencode", "shell": null, "note": "本來就會讀 AGENTS.md，不需要薄殼。" },
+    { "id": "kiro", "name": "Kiro", "shell": null, "note": "本來就會讀 AGENTS.md，不需要薄殼。" },
+    { "id": "amp", "name": "Amp", "shell": null, "note": "本來就會讀 AGENTS.md，不需要薄殼。" },
+    { "id": "kilo-code", "name": "Kilo Code", "shell": null, "note": "本來就會讀 AGENTS.md，不需要薄殼。" },
+    { "id": "factory-droid", "name": "Factory Droid", "shell": null, "note": "本來就會讀 AGENTS.md，不需要薄殼。" },
+    { "id": "auggie", "name": "Augment Auggie CLI", "shell": null, "note": "本來就會讀 AGENTS.md，不需要薄殼。" }
+  ]
+}

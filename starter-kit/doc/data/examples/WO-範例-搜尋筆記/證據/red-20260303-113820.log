@@ -1,0 +1,53 @@
+# WO-0003 red
+# 時間：2026-03-03 11:38:20
+# 窗口：engineer-support  電腦：office-pc
+# 指令：node --test tests/notes/search.test.js
+# 結束代碼：1
+# commit:7d41e2b  程式範圍 2 個檔  測試範圍 1 個檔
+
+（範例說明：這是 kh test red 存下來的輸出檔的樣子。前六行是指令寫的檔頭，後面是測試指令原樣的輸出；為了短，中間省略了幾個測試。真的檔不加這一段說明，也不手改。）
+
+TAP version 13
+# Subtest: 依關鍵字搜尋筆記
+    # Subtest: 標題有關鍵字的筆記找得到
+    not ok 1 - 標題有關鍵字的筆記找得到
+      ---
+      duration_ms: 1.41
+      location: 'tests/notes/search.test.js:24:3'
+      failureType: 'testCodeFailure'
+      error: 'notes.search is not a function'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      ...
+    # Subtest: 內容有關鍵字的筆記也找得到
+    not ok 2 - 內容有關鍵字的筆記也找得到
+      ---
+      duration_ms: 0.38
+      location: 'tests/notes/search.test.js:33:3'
+      failureType: 'testCodeFailure'
+      error: 'notes.search is not a function'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      ...
+    （中間省略：第 3 ~ 11 個測試，一樣是 notes.search is not a function）
+    # Subtest: 存放處讀不到時回 STORE_FAILED
+    not ok 12 - 存放處讀不到時回 STORE_FAILED
+      ---
+      duration_ms: 0.29
+      location: 'tests/notes/search.test.js:139:3'
+      failureType: 'testCodeFailure'
+      error: 'notes.search is not a function'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      ...
+    1..12
+not ok 1 - 依關鍵字搜尋筆記
+1..1
+# tests 12
+# suites 1
+# pass 0
+# fail 12
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.4

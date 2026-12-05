@@ -1,0 +1,19 @@
+（範例說明：工單 proposed 時，總控下 kh dispatch WO-0003 --to product-manager --tier strong --window control 印出來的樣子（第 1 輪）。對應總控技能 §3.6、§3.7。）
+（真的派工單不存成檔；這裡存成檔只是給人看格式。第 2、3 輪印的跟這一份一樣，只有「使用者原話」多了第三句「空的就提醒我要打字，不要全部列出來」（質問 Q-1 的回答，CONV-020）：指令照工單的「使用者原話」那一節印，那一句是第 1 輪改完才寫進工單的。）
+
+【派工】WO-0003 依關鍵字搜尋筆記（這一棒：工單質問）
+使用者原話：「筆記多了找不到，幫我加一個可以打關鍵字找筆記的功能，標題跟內容都要能找」（T-0007,CONV-018）
+「先一個就好，之後再說」（訪談第 4 題的回答，CONV-019）
+建議層級：最強（strong）
+要做：
+1. kh review start WO-0003 --kind order --window product-manager（產生質問紀錄）。
+2. 照驗證包的「工單質問」逐面向質問：只提問題和證據，不動手改工單。
+3. 填完：kh review submit WO-0003 --kind order --result pass|changes --independence subagent|window|self --window product-manager。
+範圍：只改 doc/data/reviews/WO-0003/；不改工單、規格、程式、測試
+完成標準：質問紀錄完整；結論是「通過」或「要修改」（要修改會把工單退回 draft）
+跟誰有關：lead engineer-lead、support engineer-support、規劃 planner；工單全文 doc/data/work-orders/WO-0003-002-note-search.md（目前狀態 proposed）
+做完：更新自己的 交接.md，照回報單回報總控（不要 commit、不要推送）
+
+（指令不會幫忙傳話：把上面這段傳給那個窗口；它重跑 kh window claim <它的 id> --window <它的 id> 也會在簡報看到「已經派給你還沒做」。）
+
+— 你是總控（control）|WO-0003 現在是 proposed|下一步：程式產品經理（product-manager）做「工單質問」：kh review start WO-0003 --kind order --window product-manager → 填質問紀錄 → kh review submit WO-0003 --kind order --result pass|changes --independence <方式> --window product-manager

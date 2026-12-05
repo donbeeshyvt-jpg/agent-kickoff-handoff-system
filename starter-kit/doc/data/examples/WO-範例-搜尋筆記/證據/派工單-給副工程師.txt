@@ -1,0 +1,23 @@
+（範例說明：工單批准之後，總控下 kh dispatch WO-0003 --to engineer-support --tier mid --window control 印出來的樣子（這一棒：紅）。對應總控技能 §3.6、副工程師技能 §3.2 第 1 步。）
+（真的派工單不存成檔；這裡存成檔只是給人看格式。最後的「補充」是總控自己加在後面的，不改指令印的內容。）
+
+【派工】WO-0003 依關鍵字搜尋筆記（這一棒：先寫會失敗的測試（紅））
+使用者原話：「筆記多了找不到，幫我加一個可以打關鍵字找筆記的功能，標題跟內容都要能找」（T-0007,CONV-018）
+「先一個就好，之後再說」（訪談第 4 題的回答，CONV-019）
+「空的就提醒我要打字，不要全部列出來」（質問 Q-1 的回答，CONV-020）
+建議層級：中階（mid）
+要做：
+1. 照工單的「測試計畫」寫測試（每條驗收條件至少一個；含邊界和失敗路徑）。寫之前先跑一次全套測試，記下原本就紅的。
+2. kh test red WO-0003 --window engineer-support -- <只跑這張工單測試的指令>：要看到它失敗，而且是因為功能還沒做而失敗。
+範圍：只改 tests/notes/search.test.js；不要動 src/notes/service.js,src/notes/validate.js
+完成標準：工單狀態變成 red，證據在 doc/data/test-evidence/WO-0003/
+跟誰有關：lead engineer-lead、support engineer-support、規劃 planner；工單全文 doc/data/work-orders/WO-0003-002-note-search.md（目前狀態 approved,APPROVED-004）
+做完：更新自己的 交接.md，照回報單回報總控（不要 commit、不要推送）
+
+（指令不會幫忙傳話：把上面這段傳給那個窗口；它重跑 kh window claim <它的 id> --window <它的 id> 也會在簡報看到「已經派給你還沒做」。）
+
+— 你是總控（control）|WO-0003 現在是 approved|下一步：副工程師（engineer-support）做「先寫會失敗的測試（紅）」：kh test red WO-0003 --window engineer-support -- <測試指令>
+
+補充（總控加的）：
+- 測試指令建議用 docs/DEV_METHOD.md 第 3 節「只跑一個測試檔」那一條：node --test tests/notes/search.test.js。lead 留綠會原樣照抄。
+- AC-6 的「寫入次數」可以用 tests/notes/helpers.js 的 spyStore 數（它的 writes 欄位）。

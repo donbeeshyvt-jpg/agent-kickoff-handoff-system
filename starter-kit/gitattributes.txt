@@ -1,0 +1,68 @@
+# >>> kickoff（由 kh init 維護，不要手改這一段）
+# 主電腦和別台電腦都會在檔尾加對話紀錄：合併時兩邊新加的段落都留下，不算衝突
+docs/CONVERSATION_LOG.md merge=union
+# 開工包管理的文字檔一律用 LF 換行（會自動轉換換行的電腦上提交時，才不會每個檔印一行警告）；只列開工包帶進來的檔
+AGENTS.md text eol=lf
+PROGRAM_SPEC.md text eol=lf
+kickoff.config.json text eol=lf
+docs/**/*.md text eol=lf
+docs/**/*.json text eol=lf
+docs/**/*.mjs text eol=lf
+docs/**/*.py text eol=lf
+docs/**/*.txt text eol=lf
+docs/**/*.yml text eol=lf
+doc/**/*.md text eol=lf
+doc/**/*.json text eol=lf
+doc/**/*.mjs text eol=lf
+doc/**/*.py text eol=lf
+doc/**/*.txt text eol=lf
+doc/**/*.yml text eol=lf
+tools/kickoff/**/*.md text eol=lf
+tools/kickoff/**/*.json text eol=lf
+tools/kickoff/**/*.mjs text eol=lf
+tools/kickoff/**/*.py text eol=lf
+tools/kickoff/**/*.txt text eol=lf
+tools/kickoff/**/*.yml text eol=lf
+tools/spec/**/*.md text eol=lf
+tools/spec/**/*.json text eol=lf
+tools/spec/**/*.mjs text eol=lf
+tools/spec/**/*.py text eol=lf
+tools/spec/**/*.txt text eol=lf
+tools/spec/**/*.yml text eol=lf
+# 開工包帶進來的其他文字檔：.gitattributes、.gitignore、.github/ 的流程檔、規格工具的授權檔、範例的 .log、kh test 寫的測試證據 .log
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.github/**/*.yml text eol=lf
+tools/spec/LICENSE text eol=lf
+doc/data/examples/**/*.log text eol=lf
+doc/data/test-evidence/**/*.log text eol=lf
+# 基底範例程式（建專案時 --base 放進來的資料夾和檔；只列文字檔）
+package.json text eol=lf
+src/README.md text eol=lf
+tests/README.md text eol=lf
+tests/lint.mjs text eol=lf
+src/notes/**/*.js text eol=lf
+src/notes/**/*.mjs text eol=lf
+src/notes/**/*.md text eol=lf
+src/notes/**/*.json text eol=lf
+src/notes/**/*.html text eol=lf
+src/notes/**/*.css text eol=lf
+tests/notes/**/*.js text eol=lf
+tests/notes/**/*.mjs text eol=lf
+tests/notes/**/*.md text eol=lf
+tests/notes/**/*.json text eol=lf
+tests/notes/**/*.html text eol=lf
+tests/notes/**/*.css text eol=lf
+src/web/**/*.js text eol=lf
+src/web/**/*.mjs text eol=lf
+src/web/**/*.md text eol=lf
+src/web/**/*.json text eol=lf
+src/web/**/*.html text eol=lf
+src/web/**/*.css text eol=lf
+tests/web/**/*.js text eol=lf
+tests/web/**/*.mjs text eol=lf
+tests/web/**/*.md text eol=lf
+tests/web/**/*.json text eol=lf
+tests/web/**/*.html text eol=lf
+tests/web/**/*.css text eol=lf
+# <<< kickoff

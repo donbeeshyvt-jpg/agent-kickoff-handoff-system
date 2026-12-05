@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 頁面一開始就用對的底色（不用等樣式表載完），避免深色模式先閃白 -->
+  <meta name="color-scheme" content="light dark">
+  <title>筆記示範頁|開工包的網頁基底</title>
+  <meta name="description" content="開工包附的網頁基底：一張新增筆記的表單，和一個示範載入中、空的、錯誤、有資料四種狀態的清單。">
+  <!-- 在畫面畫出來之前先套用使用者選過的外觀，避免閃一下錯的顏色。讀不到就跟著系統 -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <!-- 沒有網站圖示：寫一個空的，瀏覽器就不會另外去要 /favicon.ico(少一個請求、主控台少一個 404) -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <script type="module" src="scripts/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="page">
+      <p class="site-name">筆記示範</p>
+      <nav class="site-nav" aria-label="這一頁的段落">
+        <ul>
+          <li><a href="#add">新增筆記</a></li>
+          <li><a href="#list">筆記清單</a></li>
+          <li><a href="#about">這一頁示範什麼</a></li>
+        </ul>
+      </nav>
+      <!-- 外觀三選一：按哪一個就是哪一個（不用循環切換，第一下就看得到結果）；被選的用 aria-pressed 標 -->
+      <div class="theme-switch" role="group" aria-labelledby="theme-label" data-needs-js hidden>
+        <span class="theme-switch__label" id="theme-label">外觀</span>
+        <button type="button" class="button button--secondary" data-theme-choice="system" aria-pressed="true">跟著系統</button>
+        <button type="button" class="button button--secondary" data-theme-choice="light" aria-pressed="false">淺色</button>
+        <button type="button" class="button button--secondary" data-theme-choice="dark" aria-pressed="false">深色</button>
+        <span class="visually-hidden" role="status" id="theme-status"></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="page">
+      <noscript>
+        <p class="alert alert--warning">這個瀏覽器沒有執行頁面的程式，所以切換清單狀態和外觀的按鈕不會出現；表單和清單照樣看得到。用本機伺服器打開（看 src/web/README.md）就能用全部功能。</p>
+      </noscript>
+
+      <h1>記下一句話，之後找得到</h1>
+      <p class="lead">這一頁是開工包附的網頁基底。上半部可以新增一筆筆記；下半部的清單可以切換成載入中、空的、錯誤、有資料四種樣子，看每一種該長什麼樣。</p>
+
+      <section id="add" aria-labelledby="add-title">
+        <h2 id="add-title">新增一筆筆記</h2>
+        <p>標題一定要填，內容和分類可以不填。</p>
+
+        <!-- 送出時有錯，這一塊列出每個要改的地方，焦點移到這裡；平常藏起來 -->
+        <div class="alert alert--error" id="form-summary" tabindex="-1" aria-labelledby="form-summary-title" hidden>
+          <h3 class="alert__title" id="form-summary-title">有地方要改</h3>
+          <ul id="form-summary-list"></ul>
+        </div>
+        <!-- 成功的訊息放在這裡：一直都在頁面上，內容一變螢幕報讀器就會念，焦點不用移過來 -->
+        <div role="status" id="form-status"></div>
+
+        <form class="form" id="note-form" aria-labelledby="add-title">
+          <div class="field">
+            <label class="field__label" for="note-title">標題</label>
+            <span class="field__hint" id="note-title-hint">一行就好，最多 60 個字。</span>
+            <span class="field__error" id="note-title-error"></span>
+            <input class="field__input" type="text" id="note-title" name="title" required autocomplete="off" aria-describedby="note-title-hint note-title-error">
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="note-body">內容（選填）</label>
+            <span class="field__hint" id="note-body-hint">可以換行，最多 500 個字。</span>
+            <span class="field__error" id="note-body-error"></span>
+            <textarea class="field__input" id="note-body" name="body" rows="4" aria-describedby="note-body-hint note-body-count note-body-error"></textarea>
+            <span class="field__counter" id="note-body-count">還可以打 500 個字</span>
+            <span class="visually-hidden" aria-live="polite" id="note-body-count-live"></span>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="note-category">分類（選填）</label>
+            <span class="field__error" id="note-category-error"></span>
+            <select class="field__input" id="note-category" name="category" aria-describedby="note-category-error">
+              <option value="">不分類</option>
+              <option value="work">工作</option>
+              <option value="life">生活</option>
+              <option value="idea">點子</option>
+            </select>
+          </div>
+
+          <button type="submit" class="button button--primary">新增筆記</button>
+        </form>
+      </section>
+
+      <section id="list" aria-labelledby="list-title">
+        <!-- tabindex="-1"：按「重新讀取」之後，舊的按鈕會被換掉，焦點移到這個標題（不會掉到頁面最上面） -->
+        <h2 id="list-title" tabindex="-1">筆記清單</h2>
+
+        <fieldset class="button-group" data-needs-js hidden>
+          <legend>示範：切換清單的樣子</legend>
+          <button type="button" class="button button--secondary" data-state="loading" aria-pressed="false">載入中</button>
+          <button type="button" class="button button--secondary" data-state="empty" aria-pressed="false">空的</button>
+          <button type="button" class="button button--secondary" data-state="error" aria-pressed="false">錯誤</button>
+          <button type="button" class="button button--secondary" data-state="ready" aria-pressed="true">有資料</button>
+        </fieldset>
+
+        <!-- 清單換樣子時，螢幕報讀器只念這一行摘要（例「共 2 筆」「筆記讀不出來」），不重念整個清單。看不見，只給報讀器 -->
+        <p class="visually-hidden" role="status" id="list-status"></p>
+        <!-- 清單的內容會被程式換掉；這一塊本身不是會播報的區域 -->
+        <div id="list-region" aria-busy="false">
+          <p class="small">共 2 筆</p>
+          <ul class="note-list">
+            <li>
+              <article class="note-card">
+                <h3 class="note-card__title">星期五前交月報</h3>
+                <p class="note-card__meta">2026/01/02 09:30 · 工作</p>
+                <p class="note-card__body">先整理三張圖，再寫摘要。</p>
+              </article>
+            </li>
+            <li>
+              <article class="note-card">
+                <h3 class="note-card__title">買燈泡</h3>
+                <p class="note-card__meta">2026/01/01 18:05 · 生活</p>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">這一頁示範什麼</h2>
+        <p>每一樣都對到設計系統(<code>docs/DESIGN_SYSTEM.md</code>)的一節。做新頁面時照同樣的做法。</p>
+        <ul>
+          <li>按 Tab 鍵，第一個出現的是「跳到主要內容」。</li>
+          <li>頁首、導覽、主要內容、頁尾各是一個地標；標題從大到小不跳級。</li>
+          <li>表單的標籤都在欄位上方；打字的時候不跳錯，離開欄位或送出時才檢查；錯誤寫在欄位旁邊，送出時上方再列一次。</li>
+          <li>清單的四種樣子：載入中有一句在做什麼、空的有下一步、錯誤講白話並給重試、有資料時寫總數。</li>
+          <li>外觀預設跟著系統，也可以自己選淺色或深色；系統要求減少動態時不轉圈、不淡入。</li>
+        </ul>
+
+        <h3>沒有程式也看得到</h3>
+        <p>直接用瀏覽器打開這個檔，也看得到全部的文字、表單和清單；只有切換清單樣子和外觀的按鈕要有程式才會出現。</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page">
+      <p class="small">開工包附的網頁基底。第一張介面工單可以改它、換掉它，或刪掉它。</p>
+    </div>
+  </footer>
+</body>
+</html>

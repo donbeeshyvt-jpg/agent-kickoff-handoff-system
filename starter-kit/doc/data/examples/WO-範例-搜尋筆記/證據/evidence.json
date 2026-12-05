@@ -1,0 +1,435 @@
+[
+  {
+    "computer": "office-pc",
+    "at": "2026-03-02 14:02:10",
+    "phase": "status",
+    "window": "planner",
+    "from": "",
+    "to": "draft",
+    "note": "開單",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-02 15:40:11",
+    "phase": "status",
+    "window": "planner",
+    "from": "draft",
+    "to": "proposed",
+    "note": "",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-02 15:50:02",
+    "phase": "dispatch",
+    "window": "control",
+    "to": "product-manager",
+    "for": "review-order",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-02 16:31:40",
+    "phase": "review-order",
+    "window": "product-manager",
+    "result": "changes",
+    "independence": "window",
+    "files": [
+      {
+        "path": "doc/data/reviews/WO-0003/質問紀錄.md",
+        "hash": "3e9b1c7a5d2f08e4c6a1b9d7f3e2c05a8d4b6f1e9c3a7d2b5f0e8c4a6d1b9f37"
+      },
+      {
+        "path": "doc/data/reviews/WO-0003/規則對照-第1輪.md",
+        "hash": "8c2e5a1f7d3b90e6c4a8f2d1b7e3c95a0d6f4b8e2c1a7d93f5b0e6c8a4d2f1b7"
+      },
+      {
+        "path": "doc/data/reviews/WO-0003/人工檢查走查-第1輪.md",
+        "hash": "d47a1c9e3f5b02d8e6c4a7f1b9d3e05c2a8f6d4b1e7c3a95d0f2b8e6c4a1d7f3"
+      }
+    ],
+    "methods": [],
+    "flags": [],
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-02 16:31:40",
+    "phase": "status",
+    "window": "product-manager",
+    "from": "proposed",
+    "to": "draft",
+    "note": "工單質問：changes",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 09:28:45",
+    "phase": "status",
+    "window": "planner",
+    "from": "draft",
+    "to": "proposed",
+    "note": "",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 09:35:10",
+    "phase": "dispatch",
+    "window": "control",
+    "to": "product-manager",
+    "for": "review-order",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 10:05:20",
+    "phase": "review-order",
+    "window": "product-manager",
+    "result": "changes",
+    "independence": "window",
+    "files": [
+      {
+        "path": "doc/data/reviews/WO-0003/質問紀錄.md",
+        "hash": "b61f4d8e2a9c07f3e5b1d6a8c4f92e0d7b3a5c1f8e6d4b2a9c07e3f5d1b8a6c4"
+      },
+      {
+        "path": "doc/data/reviews/WO-0003/規則對照-第2輪.md",
+        "hash": "2f9d6b3e1a7c05f8d4b2e9a6c1f73d0e5b8a4c2f6d9e1b3a7c50f8d2e4b6a9c1"
+      },
+      {
+        "path": "doc/data/reviews/WO-0003/人工檢查走查-第2輪.md",
+        "hash": "a3e7c1f5d9b02e6a4c8f1d3b7e95a0c2f6d4b8e1a3c7f9d05b2e6a8c4f1d3b79"
+      }
+    ],
+    "methods": [],
+    "flags": [],
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 10:05:20",
+    "phase": "status",
+    "window": "product-manager",
+    "from": "proposed",
+    "to": "draft",
+    "note": "工單質問：changes",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 10:15:30",
+    "phase": "status",
+    "window": "planner",
+    "from": "draft",
+    "to": "proposed",
+    "note": "",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 10:20:05",
+    "phase": "dispatch",
+    "window": "control",
+    "to": "product-manager",
+    "for": "review-order",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 10:38:50",
+    "phase": "review-order",
+    "window": "product-manager",
+    "result": "pass",
+    "independence": "window",
+    "files": [
+      {
+        "path": "doc/data/reviews/WO-0003/質問紀錄.md",
+        "hash": "6d0b8f2a4e1c97d5b3f6a0e8c2d41b7f9a5e3c1d8b6f0a2e4c97d3b5f1a8e6c0"
+      },
+      {
+        "path": "doc/data/reviews/WO-0003/規則對照-第3輪.md",
+        "hash": "f1c5a9e3d7b06f2c8a4e1d5b9f37c0a6e2d8b4f1c5a9e3d70b6f2c8a4e1d5b93"
+      },
+      {
+        "path": "doc/data/reviews/WO-0003/人工檢查走查-第3輪.md",
+        "hash": "4b8e2d6a0f3c71b5e9d4a8f2c6e03b7d1a5f9c3e8b2d6a40f7c1e5b9d3a8f2c6"
+      }
+    ],
+    "methods": [],
+    "flags": [],
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 10:44:02",
+    "phase": "status",
+    "window": "control",
+    "from": "proposed",
+    "to": "approved",
+    "note": "",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 10:45:15",
+    "phase": "dispatch",
+    "window": "control",
+    "to": "engineer-support",
+    "for": "red",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 11:38:20",
+    "phase": "red",
+    "window": "engineer-support",
+    "command": "node --test tests/notes/search.test.js",
+    "code": 1,
+    "expected": true,
+    "log": "doc/data/test-evidence/WO-0003/red-20260303-113820.log",
+    "head": "7d41e2b",
+    "srcHash": "4b1d6e0c9a7f2358e1c04d9b6a3f7e2105c8d9a4b7e16f30c2a95d8e4f1b7a63",
+    "testsHash": "1f8e4c2a7d9b05e3c6f1a8d4b2e97c0f3a5d6e1b8c4f2a9d07e3b5c1f6a8d4e9",
+    "flags": [],
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 11:38:20",
+    "phase": "status",
+    "window": "engineer-support",
+    "from": "approved",
+    "to": "red",
+    "note": "kh test red",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 11:47:00",
+    "phase": "dispatch",
+    "window": "control",
+    "to": "engineer-lead",
+    "for": "green",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 14:06:51",
+    "phase": "green",
+    "window": "engineer-lead",
+    "command": "node --test tests/notes/search.test.js",
+    "code": 0,
+    "expected": true,
+    "log": "doc/data/test-evidence/WO-0003/green-20260303-140651.log",
+    "head": "7d41e2b",
+    "srcHash": "9e3a71c05d2b8f46a1e7c3d90b5f24e8c6a1d7f3b09e5c42d8a6f1e3b7c90d25",
+    "testsHash": "1f8e4c2a7d9b05e3c6f1a8d4b2e97c0f3a5d6e1b8c4f2a9d07e3b5c1f6a8d4e9",
+    "flags": [],
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 14:06:51",
+    "phase": "status",
+    "window": "engineer-lead",
+    "from": "red",
+    "to": "green",
+    "note": "kh test green",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 14:15:30",
+    "phase": "dispatch",
+    "window": "control",
+    "to": "engineer-support",
+    "for": "verify",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 15:02:44",
+    "phase": "verify",
+    "window": "engineer-support",
+    "command": "npm run check",
+    "code": 1,
+    "expected": false,
+    "log": "doc/data/test-evidence/WO-0003/verify-20260303-150244.log",
+    "head": "7d41e2b",
+    "srcHash": "9e3a71c05d2b8f46a1e7c3d90b5f24e8c6a1d7f3b09e5c42d8a6f1e3b7c90d25",
+    "testsHash": "7a3c9e1f5b8d24c6e0a7f3b91d5c8e2a4f6b0d9c3e7a1f5b8d2c46e0a9f3b7d1",
+    "flags": [
+      "測試在「綠」之後改過"
+    ],
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 15:02:44",
+    "phase": "status",
+    "window": "engineer-support",
+    "from": "green",
+    "to": "rework",
+    "note": "kh test verify",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 15:10:05",
+    "phase": "dispatch",
+    "window": "control",
+    "to": "engineer-lead",
+    "for": "green",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 15:36:12",
+    "phase": "green",
+    "window": "engineer-lead",
+    "command": "node --test tests/notes/search.test.js",
+    "code": 0,
+    "expected": true,
+    "log": "doc/data/test-evidence/WO-0003/green-20260303-153612.log",
+    "head": "7d41e2b",
+    "srcHash": "c27f9d14e8b3a05f6d1c9e72b4a8f03d5e6c1b9a7f24d8e03c5b6a9f1e7d2c48",
+    "testsHash": "7a3c9e1f5b8d24c6e0a7f3b91d5c8e2a4f6b0d9c3e7a1f5b8d2c46e0a9f3b7d1",
+    "flags": [
+      "測試在「紅」之後改過"
+    ],
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 15:36:12",
+    "phase": "status",
+    "window": "engineer-lead",
+    "from": "rework",
+    "to": "green",
+    "note": "kh test green",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 15:44:40",
+    "phase": "dispatch",
+    "window": "control",
+    "to": "engineer-support",
+    "for": "verify",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 16:21:09",
+    "phase": "verify",
+    "window": "engineer-support",
+    "command": "npm run check",
+    "code": 0,
+    "expected": true,
+    "log": "doc/data/test-evidence/WO-0003/verify-20260303-162109.log",
+    "head": "7d41e2b",
+    "srcHash": "c27f9d14e8b3a05f6d1c9e72b4a8f03d5e6c1b9a7f24d8e03c5b6a9f1e7d2c48",
+    "testsHash": "7a3c9e1f5b8d24c6e0a7f3b91d5c8e2a4f6b0d9c3e7a1f5b8d2c46e0a9f3b7d1",
+    "flags": [],
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 16:21:09",
+    "phase": "status",
+    "window": "engineer-support",
+    "from": "green",
+    "to": "verified",
+    "note": "kh test verify",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-03 16:30:00",
+    "phase": "dispatch",
+    "window": "control",
+    "to": "product-manager",
+    "for": "review-done",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-04 09:12:30",
+    "phase": "review-dispatch",
+    "window": "product-manager",
+    "methods": [
+      5,
+      8,
+      9
+    ],
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-04 10:26:55",
+    "phase": "review-done",
+    "window": "product-manager",
+    "result": "pass",
+    "independence": "window",
+    "files": [
+      {
+        "path": "doc/data/reviews/WO-0003/功能驗證紀錄.md",
+        "hash": "e04a7c2f9b5d1e83c6a0f4b7d2e95c1a8f3b6d0e4c7a2f9b5d18e3c6a0f4b7d2"
+      },
+      {
+        "path": "doc/data/reviews/WO-0003/方法涵蓋表.md",
+        "hash": "5d8b2e0f6a3c9d14b7e5a2c8f0d63b9e1a4c7f2d5b8e0a3c6f9d14b7e2a5c8f0"
+      },
+      {
+        "path": "doc/data/reviews/WO-0003/完成複查.md",
+        "hash": "a9c3f6e0d2b85a1c4f7e9d03b6a2c5f8e1d4b7a0c3f6e9d2b5a8c1f4e7d0b3a6"
+      }
+    ],
+    "methods": [
+      1,
+      2,
+      5,
+      8,
+      9,
+      12,
+      13,
+      14,
+      15,
+      35
+    ],
+    "flags": [],
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-04 10:26:55",
+    "phase": "status",
+    "window": "product-manager",
+    "from": "verified",
+    "to": "reviewed",
+    "note": "完成複查：pass",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-04 11:18:20",
+    "phase": "status",
+    "window": "control",
+    "from": "reviewed",
+    "to": "accepted",
+    "note": "",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  },
+  {
+    "computer": "office-pc",
+    "at": "2026-03-04 11:36:12",
+    "phase": "status",
+    "window": "control",
+    "from": "accepted",
+    "to": "done",
+    "note": "",
+    "seal": "範例裡的封條不是真的(真的是 64 個十六進位字,串著前一筆的封條)"
+  }
+]

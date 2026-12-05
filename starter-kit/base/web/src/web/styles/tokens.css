@@ -1,0 +1,304 @@
+/*
+  設計變數（design tokens），分三層：
+    1. 原始層（--ref-*）：所有可以選的值（色票、間距刻度、字級、時間）。只放固定的值，不隨淺色 / 深色改變。
+    2. 語意層（--color-*、--space-*、--font-*、--motion-*）：這個值在介面裡扮演什麼角色。
+       淺色 / 深色的切換只發生在這一層：同一個語意變數在兩種模式指到不同的原始變數。
+       語意層只指到原始層，不直接寫色碼。
+    3. 元件層（--button-*、--field-*、--alert-* …）：元件各部位用的值。只指到語意層，不寫色碼、不跳過語意層。
+  元件的樣式（components.css）只用元件層和語意層，不直接用原始層。
+  完整的清單和為什麼這樣選，寫在 docs/DESIGN_SYSTEM.md 第 3 節；兩邊要一起改。
+
+  深色模式：
+    - 預設跟著系統（prefers-color-scheme）。
+    - 使用者在頁面上手動選了，寫在 <html data-theme="light|dark">，蓋過系統設定。
+    - 所以深色的語意值要寫兩次：一次在「系統是深色、而且使用者沒選淺色」，一次在「使用者選了深色」。
+      兩段要一模一樣；改一段就改另一段（tests/web/static-check.mjs 會在兩種情境都算對比）。
+
+  對比檢查的標記：
+    下面語意層有一組「對比：A / B >= 數字」的註解，意思是「A 當文字（或前景）放在 B 上，對比至少要到這個數字」。
+    tests/web/static-check.mjs 會照這些標記，在淺色和深色兩種情境各算一次。
+    門檻：一般文字 4.5、大字 3、介面元件和焦點框等非文字 3(WCAG 2.2 AA 的 1.4.3、1.4.11)。
+    新增語意色時，一定要加一行標記；算不出來的顏色（例：半透明、color-mix()）檢查會印「要人工確認」。
+*/
+
+:root {
+  /* ───────────── 1. 原始層 ───────────── */
+
+  /* 中性色（帶一點暖的灰；不用純黑、純白當大面積的底） */
+  --ref-neutral-0: #ffffff;
+  --ref-neutral-50: #f6f6f3;
+  --ref-neutral-100: #ecebe6;
+  --ref-neutral-200: #d9d8d1;
+  --ref-neutral-300: #95948c;
+  --ref-neutral-400: #85847c;
+  --ref-neutral-500: #77766f;
+  --ref-neutral-600: #55544f;
+  --ref-neutral-700: #3f3e3a;
+  --ref-neutral-800: #2a2a27;
+  --ref-neutral-850: #222220;
+  --ref-neutral-900: #1b1b19;
+  --ref-neutral-950: #131312;
+
+  /* 主色（藍）：用在可以按的東西和焦點 */
+  --ref-blue-200: #b9d3f5;
+  --ref-blue-300: #8fb8ee;
+  --ref-blue-600: #2c64b0;
+  --ref-blue-700: #1f4f91;
+  --ref-blue-900: #0f2747;
+
+  /* 狀態色：錯誤、成功、提醒。只用在狀態，不拿來裝飾 */
+  --ref-red-50: #fcefee;
+  --ref-red-300: #f2a19b;
+  --ref-red-700: #a8261f;
+  --ref-red-950: #3b1412;
+  --ref-green-50: #ecf6ef;
+  --ref-green-300: #8ed3a5;
+  --ref-green-700: #1d6b3a;
+  --ref-green-950: #10301c;
+  --ref-amber-50: #fdf5e3;
+  --ref-amber-300: #f0c46a;
+  --ref-amber-700: #7a5200;
+  --ref-amber-950: #33240a;
+
+  /* 間距刻度：8 的倍數，另外有 4 的半步。全站只用這幾個值 */
+  --ref-space-0: 0;
+  --ref-space-1: 0.25rem; /*  4px */
+  --ref-space-2: 0.5rem; /*  8px */
+  --ref-space-3: 0.75rem; /* 12px */
+  --ref-space-4: 1rem; /* 16px */
+  --ref-space-6: 1.5rem; /* 24px */
+  --ref-space-8: 2rem; /* 32px */
+  --ref-space-12: 3rem; /* 48px */
+  --ref-space-16: 4rem; /* 64px */
+
+  /* 字體：系統字優先，再接繁體中文的常見字型。不載入網頁字型（中文字型很大） */
+  --ref-font-sans: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ref-font-mono: ui-monospace, "SFMono-Regular", Consolas, "Noto Sans Mono", monospace;
+
+  /* 字級（rem，跟著使用者的瀏覽器字級放大） */
+  --ref-size-sm: 0.875rem; /* 14px：只給輔助文字 */
+  --ref-size-base: 1rem; /* 16px：內文的下限 */
+  --ref-size-md: 1.125rem; /* 18px */
+  --ref-size-ml: 1.25rem; /* 20px */
+  --ref-size-lg: 1.375rem; /* 22px */
+  --ref-size-xl: 1.75rem; /* 28px */
+  --ref-size-2xl: 2.5rem; /* 40px */
+
+  --ref-weight-regular: 400;
+  --ref-weight-bold: 700;
+
+  /* 圓角、線條 */
+  --ref-radius-sm: 4px;
+  --ref-radius-md: 8px;
+  --ref-line-thin: 1px;
+  --ref-line-thick: 2px;
+
+  /* 動效時間和緩動（進場快進慢停、離場越走越快） */
+  --ref-duration-short: 100ms;
+  --ref-duration-medium: 200ms;
+  --ref-duration-long: 300ms;
+  --ref-ease-out: cubic-bezier(0, 0, 0, 1);
+  --ref-ease-in: cubic-bezier(0.3, 0, 1, 1);
+
+  /* ───────────── 2. 語意層（淺色，預設）───────────── */
+  color-scheme: light dark;
+
+  /* 對比：--color-text / --color-bg >= 4.5 */
+  /* 對比：--color-text / --color-surface >= 4.5 */
+  /* 對比：--color-text-muted / --color-bg >= 4.5 */
+  /* 對比：--color-text-muted / --color-surface >= 4.5 */
+  /* 對比：--color-link / --color-bg >= 4.5 */
+  /* 對比：--color-link / --color-surface >= 4.5 */
+  /* 對比：--color-on-action / --color-action >= 4.5 */
+  /* 對比：--color-text / --color-surface-sunken >= 4.5 */
+  /* 對比：--color-danger-text / --color-danger-surface >= 4.5 */
+  /* 對比：--color-danger-text / --color-surface >= 4.5 */
+  /* 對比：--color-success-text / --color-success-surface >= 4.5 */
+  /* 對比：--color-warning-text / --color-warning-surface >= 4.5 */
+  /* 對比：--color-border / --color-surface >= 3 */
+  /* 對比：--color-border / --color-bg >= 3 */
+  /* 對比：--color-danger-border / --color-surface >= 3 */
+  /* 對比：--color-focus / --color-bg >= 3 */
+  /* 對比：--color-focus / --color-surface >= 3 */
+  /* 對比：--color-text-muted / --color-surface-sunken >= 4.5 */
+  /* 對比：--button-secondary-text / --button-secondary-bg-hover >= 4.5 */
+  /* 對比：--button-secondary-text-active / --button-secondary-bg-active >= 4.5 */
+  /* 對比：--button-selected-text / --button-selected-bg >= 4.5 */
+  /* 對比：--button-selected-border / --button-selected-bg >= 3 */
+  /* 對比：--button-primary-text / --button-primary-bg-hover >= 4.5 */
+  /* 對比：--button-primary-text-active / --button-primary-bg-active >= 4.5 */
+  /* 對比：--button-primary-border-active / --color-surface >= 3 */
+  /* 對比：--button-primary-border-active / --color-bg >= 3 */
+  /* 懸停、按下的「狀態變化」夠不夠明顯（跟一般狀態比至少 3），由 static-check 的 S05 照 components.css 的 :hover / :active 規則直接算 */
+
+  --color-bg: var(--ref-neutral-50);
+  --color-surface: var(--ref-neutral-0);
+  --color-surface-sunken: var(--ref-neutral-100);
+  --color-text: var(--ref-neutral-900);
+  --color-text-muted: var(--ref-neutral-600);
+  --color-border: var(--ref-neutral-400);
+  --color-border-subtle: var(--ref-neutral-200); /* 只當裝飾的分隔線；要讓人辨認的邊框用 --color-border */
+  --color-link: var(--ref-blue-700);
+  --color-action: var(--ref-blue-700);
+  --color-action-hover: var(--ref-blue-900);
+  --color-on-action: var(--ref-neutral-0);
+  --color-focus: var(--ref-blue-600);
+  --color-danger-text: var(--ref-red-700);
+  --color-danger-surface: var(--ref-red-50);
+  --color-danger-border: var(--ref-red-700);
+  --color-success-text: var(--ref-green-700);
+  --color-success-surface: var(--ref-green-50);
+  --color-warning-text: var(--ref-amber-700);
+  --color-warning-surface: var(--ref-amber-50);
+
+  /* 間距的用途 */
+  --space-inline-xs: var(--ref-space-1); /* 圖示和字之間 */
+  --space-stack-xs: var(--ref-space-1); /* 標籤和它的說明之間 */
+  --space-stack-sm: var(--ref-space-2); /* 同一組裡的東西之間（標籤 → 欄位） */
+  --space-stack-md: var(--ref-space-4); /* 段落之間、欄位和欄位之間 */
+  --space-stack-lg: var(--ref-space-8); /* 區塊和區塊之間 */
+  --space-stack-xl: var(--ref-space-12); /* 大段落（h2 上方） */
+  --space-inset-sm: var(--ref-space-3); /* 小元件的內距 */
+  --space-inset-md: var(--ref-space-4); /* 卡片、提示的內距 */
+  --space-inset-lg: var(--ref-space-6); /* 大區塊的內距 */
+  --space-gutter: var(--ref-space-4); /* 頁面左右的留白（窄螢幕） */
+  --space-gutter-wide: var(--ref-space-8); /* 頁面左右的留白（寬螢幕） */
+
+  /* 排版的用途 */
+  --font-body: var(--ref-font-sans);
+  --font-code: var(--ref-font-mono);
+  --font-size-body: clamp(var(--ref-size-base), 0.95rem + 0.25vw, var(--ref-size-md)); /* 16 到 18px，隨寬度變；不只用 vw，使用者放大照樣有效 */
+  --font-size-small: var(--ref-size-sm);
+  --font-size-h1: clamp(var(--ref-size-xl), 1.4rem + 1.5vw, var(--ref-size-2xl));
+  --font-size-h2: clamp(var(--ref-size-lg), 1.2rem + 0.6vw, var(--ref-size-xl));
+  /* h3 和導言也隨寬度變，一直比內文大一級（寬螢幕內文 18px 時，導言 20px、h3 22px） */
+  --font-size-h3: clamp(var(--ref-size-md), 1.05rem + 0.4vw, var(--ref-size-lg));
+  --font-size-lead: clamp(var(--ref-size-md), 1.05rem + 0.25vw, var(--ref-size-ml));
+  --line-height-body: 1.75; /* 中文內文 1.5 到 2.0 之間 */
+  --line-height-heading: 1.35; /* 標題和短元素 1 到 1.35 */
+  --measure: 36em; /* 內文行長：中文一行約 36 個字（25 到 40，上限 48） */
+  --measure-wide: 60rem; /* 頁面內容最大寬度 */
+
+  /* 動效的用途 */
+  --motion-feedback: var(--ref-duration-short) var(--ref-ease-out); /* 按鈕、核取方塊這類小回饋 */
+  --motion-enter: var(--ref-duration-medium) var(--ref-ease-out); /* 東西出現 */
+  --motion-exit: var(--ref-duration-short) var(--ref-ease-in); /* 東西消失（比出現短） */
+
+  /* ───────────── 3. 元件層 ───────────── */
+  --focus-ring-color: var(--color-focus);
+  --focus-ring-width: 3px; /* 實線外框，畫在元件外面；至少 2px */
+  --focus-ring-offset: 2px;
+
+  --target-min: 2.75rem; /* 44px：按鈕、一行的文字框和下拉選單都用這個高度（及格線是 24px） */
+
+  --button-radius: var(--ref-radius-md);
+  --button-padding-inline: var(--space-inset-lg);
+  --button-padding-inline-compact: var(--space-inset-sm); /* 一組切換按鈕（三選一、四選一）裡的按鈕：左右內距小一點，窄螢幕放得下一行 */
+  --button-primary-bg: var(--color-action);
+  --button-primary-bg-hover: var(--color-action-hover);
+  --button-primary-text: var(--color-on-action);
+  /* 主要按鈕按下：反過來（主色的底換成主色上的字色、字換成主色），再加主色的框（按下時底色跟畫面差不多，靠這個框看出按鈕的邊）。
+     只把底色換深一點不夠：淺色 #1f4f91 → #0f2747 只有 1.84:1、深色 #8fb8ee → #b9d3f5 只有 1.34:1，都不到 3:1 */
+  --button-primary-bg-active: var(--color-on-action);
+  --button-primary-text-active: var(--color-action);
+  --button-primary-border-active: var(--color-action);
+  --button-secondary-bg: var(--color-surface);
+  --button-secondary-text: var(--color-text);
+  --button-secondary-border: var(--color-border);
+  /* 次要按鈕懸停：底色換成凹下的面，再加底線（底線是字的顏色，跟底色的對比就是文字對比，兩種外觀都夠明顯） */
+  --button-secondary-bg-hover: var(--color-surface-sunken);
+  /* 次要按鈕按下：反過來（深底淺字 / 淺底深字），跟一般和懸停都分得開 */
+  --button-secondary-bg-active: var(--color-text);
+  --button-secondary-text-active: var(--color-surface);
+  /* 一組按鈕裡被選的那一個（aria-pressed="true"）：不用主要按鈕的填色（一個畫面只有一個主要按鈕），改成凹下的面 + 主色的粗框 + 主色的字 + 前面的「✓」 */
+  --button-selected-bg: var(--color-surface-sunken);
+  --button-selected-text: var(--color-link);
+  --button-selected-border: var(--color-action);
+
+  --field-bg: var(--color-surface);
+  --field-text: var(--color-text);
+  --field-border: var(--color-border);
+  --field-border-width: var(--ref-line-thin);
+  --field-border-invalid: var(--color-danger-border);
+  --field-border-invalid-width: var(--ref-line-thick);
+  --field-radius: var(--ref-radius-sm);
+  --field-padding: var(--space-inset-sm);
+  --field-hint-text: var(--color-text-muted);
+  --field-error-text: var(--color-danger-text);
+
+  --alert-radius: var(--ref-radius-md);
+  --alert-padding: var(--space-inset-md);
+  --alert-accent-width: var(--space-inline-xs); /* 左邊那條色帶 4px(刻度上的值) */
+  --alert-error-bg: var(--color-danger-surface);
+  --alert-error-text: var(--color-danger-text);
+  --alert-error-border: var(--color-danger-border);
+  --alert-success-bg: var(--color-success-surface);
+  --alert-success-text: var(--color-success-text);
+  --alert-success-border: var(--color-success-text);
+  --alert-warning-bg: var(--color-warning-surface);
+  --alert-warning-text: var(--color-warning-text);
+  --alert-warning-border: var(--color-warning-text);
+
+  --card-bg: var(--color-surface);
+  --card-border: var(--color-border-subtle);
+  --card-radius: var(--ref-radius-md);
+  --card-padding: var(--space-inset-md);
+
+  --state-panel-bg: var(--color-surface-sunken);
+  --state-panel-text: var(--color-text);
+  --state-panel-padding: var(--space-inset-lg);
+}
+
+/* ───────────── 2. 語意層（深色）：系統是深色，而且使用者沒有在頁面上選淺色 ───────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: var(--ref-neutral-950);
+    --color-surface: var(--ref-neutral-900);
+    --color-surface-sunken: var(--ref-neutral-850);
+    --color-text: var(--ref-neutral-100);
+    --color-text-muted: var(--ref-neutral-300);
+    --color-border: var(--ref-neutral-500);
+    --color-border-subtle: var(--ref-neutral-700);
+    --color-link: var(--ref-blue-300);
+    --color-action: var(--ref-blue-300);
+    --color-action-hover: var(--ref-blue-200);
+    --color-on-action: var(--ref-neutral-950);
+    --color-focus: var(--ref-blue-300);
+    --color-danger-text: var(--ref-red-300);
+    --color-danger-surface: var(--ref-red-950);
+    --color-danger-border: var(--ref-red-300);
+    --color-success-text: var(--ref-green-300);
+    --color-success-surface: var(--ref-green-950);
+    --color-warning-text: var(--ref-amber-300);
+    --color-warning-surface: var(--ref-amber-950);
+  }
+}
+
+/* ───────────── 2. 語意層（深色）：使用者在頁面上選了深色（內容跟上面那段一模一樣）───────────── */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: var(--ref-neutral-950);
+  --color-surface: var(--ref-neutral-900);
+  --color-surface-sunken: var(--ref-neutral-850);
+  --color-text: var(--ref-neutral-100);
+  --color-text-muted: var(--ref-neutral-300);
+  --color-border: var(--ref-neutral-500);
+  --color-border-subtle: var(--ref-neutral-700);
+  --color-link: var(--ref-blue-300);
+  --color-action: var(--ref-blue-300);
+  --color-action-hover: var(--ref-blue-200);
+  --color-on-action: var(--ref-neutral-950);
+  --color-focus: var(--ref-blue-300);
+  --color-danger-text: var(--ref-red-300);
+  --color-danger-surface: var(--ref-red-950);
+  --color-danger-border: var(--ref-red-300);
+  --color-success-text: var(--ref-green-300);
+  --color-success-surface: var(--ref-green-950);
+  --color-warning-text: var(--ref-amber-300);
+  --color-warning-surface: var(--ref-amber-950);
+}
+
+/* 使用者在頁面上選了淺色：表單控制、捲軸也用淺色 */
+:root[data-theme="light"] {
+  color-scheme: light;
+}

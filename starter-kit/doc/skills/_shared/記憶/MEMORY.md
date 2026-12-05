@@ -1,0 +1,8 @@
+- [開工先認領、從檔案讀](claim-before-work.md) — 開工、壓縮後、接續後、換工具後先 kh window claim；身分、角色關係、做到哪以檔案為準，不靠對話印象
+- [每次更新都走分支](every-change-via-branch.md) — 窗口改完回報總控，總控 kh submit 送、整合，問使用者，他當下同意才 kh receive 合併；沒有人直接在主線 commit
+- [使用者交代的事當回合進交辦清單](todo-every-request.md) — 總控 kh todo add 照原字記、分類、盯到結案；總控助理每次開工核對提醒；其他窗口收到交代轉給總控
+- [使用者的原話不改](user-words-verbatim.md) — 記錄、派工、回報裡引用使用者的話一字不改，用「」包起來；他改過的字不動
+- [推送、合併、上線每次都要當下同意](ask-every-push.md) — 上一次的同意不延續；指令的 --said 填他這一次的原話
+- [輸出檔和暫存放 doc/data](outputs-in-doc-data.md) — 要留的放 doc/data/outputs/<窗口 id>/，暫存放 doc/data/scratch/<窗口 id>/ 用完就清
+- [協調的問題問總控不問使用者](coordination-to-control.md) — 誰在用哪個檔、誰先做問總控；產品上的決定才由總控去問使用者
+- [改檔用寫檔工具，不用 heredoc 和批次取代](write-files-with-tools.md) — 工具會把反斜線、\n 這類跳脫解掉；原話有路徑用 kh log-prompt --text-file；改完重讀核對

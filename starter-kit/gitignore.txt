@@ -1,0 +1,9 @@
+# >>> kickoff（由 kh init 維護，不要手改這一段）
+.kickoff/
+.kickoff-computer.json
+.spec-work/
+__pycache__/
+.env
+.env.*
+doc/data/scratch/
+# <<< kickoff

@@ -1,0 +1,38 @@
+# WO-0003 green
+# 時間：2026-03-03 14:06:51
+# 窗口：engineer-lead  電腦：office-pc
+# 指令：node --test tests/notes/search.test.js
+# 結束代碼：0
+# commit:7d41e2b  程式範圍 2 個檔  測試範圍 1 個檔
+
+（範例說明：kh test green 存下來的輸出檔的樣子。指令跟紅的時候是同一條。為了短，中間省略了幾個測試。真的檔不加這一段說明，也不手改。）
+
+TAP version 13
+# Subtest: 依關鍵字搜尋筆記
+    # Subtest: 標題有關鍵字的筆記找得到
+    ok 1 - 標題有關鍵字的筆記找得到
+      ---
+      duration_ms: 1.62
+      ...
+    # Subtest: 內容有關鍵字的筆記也找得到
+    ok 2 - 內容有關鍵字的筆記也找得到
+      ---
+      duration_ms: 0.41
+      ...
+    （中間省略：第 3 ~ 11 個測試，都是 ok；第 10 個「total 是符合的筆數，不是全部筆數」也是 ok：三筆符合的都在第一頁）
+    # Subtest: 存放處讀不到時回 STORE_FAILED
+    ok 12 - 存放處讀不到時回 STORE_FAILED
+      ---
+      duration_ms: 0.33
+      ...
+    1..12
+ok 1 - 依關鍵字搜尋筆記
+1..1
+# tests 12
+# suites 1
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 91.3

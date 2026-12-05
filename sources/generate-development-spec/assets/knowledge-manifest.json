@@ -1,0 +1,19 @@
+{
+  "database_file": "knowledge.db",
+  "database_sha256": "96bbc19231473679ae3b75a01ee48a222ef044cbe5d94a581086e3a17c7ad47e",
+  "knowledge_version": "1.4.1",
+  "row_counts": {
+    "discovery_question": 32,
+    "item_relation": 32,
+    "knowledge_item": 81,
+    "metadata": 7,
+    "output_section": 26,
+    "quality_gate": 46,
+    "research_source": 20,
+    "role_definition": 12,
+    "trace_rule": 23,
+    "ui_rule": 48
+  },
+  "schema_version": "1.0.0",
+  "source_digest": "b496284154b487bae1c314eb39ee69159a3b59ed44af217616afd33c222dd8f6"
+}

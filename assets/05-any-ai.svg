@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="t d">
+  <title id="t">任何 AI 工具都能用：每家工具的入口都指回同一份 AGENTS.md，規矩由指令和 git 檢查把關；多台電腦用同樣的窗口結構送分支</title>
+  <desc id="d">左邊十五種 AI 工具，中間唯一入口 AGENTS.md，右邊三層檢查。下面是別台電腦送分支到遠端倉庫，只有主電腦收進主線。</desc>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif; fill: #22252B; }
+    .h { font-size: 17px; font-weight: 700; }
+    .b { font-size: 14px; }
+    .bb { font-size: 14px; font-weight: 700; }
+    .s { font-size: 12px; fill: #5B6270; }
+    .tool { font-size: 12px; }
+    .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 12.5px; }
+    .line { fill: none; stroke: #B8B2A6; stroke-width: 2; }
+    .pill { fill: #fff; stroke: #E6E1D6; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#B8B2A6"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="558" rx="18" fill="#FAF8F3" stroke="#E6E1D6" stroke-width="2"/>
+  <text x="32" y="44" font-size="20" font-weight="700">哪一家 AI 都能用，換電腦也接得上</text>
+  <text x="32" y="68" class="s">規矩寫在專案裡，不寫在某一家工具的設定裡</text>
+
+  <!-- 左：工具 -->
+  <rect x="32" y="88" width="284" height="302" rx="14" fill="#F1EFE9" stroke="#E6E1D6"/>
+  <text x="50" y="116" class="bb">你用哪一家都可以</text>
+  <g>
+    <rect class="pill" x="48" y="130" width="122" height="24" rx="12"/><text x="109" y="146" text-anchor="middle" class="tool">Claude Code</text>
+    <rect class="pill" x="178" y="130" width="122" height="24" rx="12"/><text x="239" y="146" text-anchor="middle" class="tool">Gemini CLI</text>
+    <rect class="pill" x="48" y="160" width="122" height="24" rx="12"/><text x="109" y="176" text-anchor="middle" class="tool">OpenAI Codex CLI</text>
+    <rect class="pill" x="178" y="160" width="122" height="24" rx="12"/><text x="239" y="176" text-anchor="middle" class="tool">Cursor</text>
+    <rect class="pill" x="48" y="190" width="122" height="24" rx="12"/><text x="109" y="206" text-anchor="middle" class="tool">GitHub Copilot</text>
+    <rect class="pill" x="178" y="190" width="122" height="24" rx="12"/><text x="239" y="206" text-anchor="middle" class="tool">Antigravity</text>
+    <rect class="pill" x="48" y="220" width="122" height="24" rx="12"/><text x="109" y="236" text-anchor="middle" class="tool">Aider</text>
+    <rect class="pill" x="178" y="220" width="122" height="24" rx="12"/><text x="239" y="236" text-anchor="middle" class="tool">Cline</text>
+    <rect class="pill" x="48" y="250" width="122" height="24" rx="12"/><text x="109" y="266" text-anchor="middle" class="tool">Kiro</text>
+    <rect class="pill" x="178" y="250" width="122" height="24" rx="12"/><text x="239" y="266" text-anchor="middle" class="tool">opencode</text>
+    <rect class="pill" x="48" y="280" width="122" height="24" rx="12"/><text x="109" y="296" text-anchor="middle" class="tool">Devin Desktop / CLI</text>
+    <rect class="pill" x="178" y="280" width="122" height="24" rx="12"/><text x="239" y="296" text-anchor="middle" class="tool">Amp</text>
+    <rect class="pill" x="48" y="310" width="122" height="24" rx="12"/><text x="109" y="326" text-anchor="middle" class="tool">Kilo Code</text>
+    <rect class="pill" x="178" y="310" width="122" height="24" rx="12"/><text x="239" y="326" text-anchor="middle" class="tool">Factory Droid</text>
+    <rect class="pill" x="48" y="340" width="122" height="24" rx="12"/><text x="109" y="356" text-anchor="middle" class="tool">Augment Auggie</text>
+    <rect class="pill" x="178" y="340" width="122" height="24" rx="12" stroke-dasharray="4 3"/><text x="239" y="356" text-anchor="middle" class="tool" style="fill:#5B6270">其他：kh agent add</text>
+  </g>
+  <text x="50" y="380" class="s">每家的入口檔只寫一件事：去讀 AGENTS.md</text>
+
+  <!-- 中：AGENTS.md -->
+  <path class="line" d="M316 239 H366" marker-end="url(#ah)"/>
+  <rect x="372" y="150" width="216" height="180" rx="14" fill="#EAF0FE" stroke="#2563EB" stroke-width="2"/>
+  <text x="480" y="196" text-anchor="middle" font-size="24" font-weight="700" style="font-family:Consolas,'SFMono-Regular',Menlo,monospace">AGENTS.md</text>
+  <text x="480" y="226" text-anchor="middle" class="bb">唯一入口</text>
+  <text x="480" y="256" text-anchor="middle" class="s">角色、流程、誰可以做什麼</text>
+  <text x="480" y="276" text-anchor="middle" class="s">全部寫在這一份</text>
+  <text x="480" y="308" text-anchor="middle" class="mono" style="fill:#2563EB">kh window claim &lt;角色&gt;</text>
+
+  <!-- 右：三層檢查 -->
+  <path class="line" d="M588 239 H642" marker-end="url(#ah)"/>
+  <rect x="648" y="88" width="280" height="302" rx="14" fill="#fff" stroke="#E6E1D6"/>
+  <text x="666" y="116" class="bb">不靠 AI 自律，靠檢查擋下來</text>
+  <rect x="664" y="132" width="248" height="74" rx="10" fill="#F6F8FE" stroke="#C7D5FB"/>
+  <text x="678" y="156" class="bb">第一層：kh 指令</text>
+  <text x="678" y="176" class="s">誰可以做、順序對不對、有沒有派工、</text>
+  <text x="678" y="194" class="s">有沒有證據、有沒有你當下的原話</text>
+  <rect x="664" y="214" width="248" height="74" rx="10" fill="#F6F8FE" stroke="#C7D5FB"/>
+  <text x="678" y="238" class="bb">第二層：git 提交和推送檢查</text>
+  <text x="678" y="258" class="s">直接改主線、沒工單就改程式、</text>
+  <text x="678" y="276" class="s">像金鑰的字、大檔、強制推送</text>
+  <rect x="664" y="296" width="248" height="74" rx="10" fill="#F6F8FE" stroke="#C7D5FB"/>
+  <text x="678" y="320" class="bb">第三層：自動檢查（選用）</text>
+  <text x="678" y="340" class="s">有用程式碼託管平台的自動流程時</text>
+  <text x="678" y="358" class="mono">kh check --ci</text>
+
+  <!-- 下：多台電腦 -->
+  <rect x="32" y="420" width="340" height="112" rx="14" fill="#fff" stroke="#E6E1D6"/>
+  <text x="52" y="450" class="h">別台電腦</text>
+  <text x="52" y="476" class="b">跟主電腦一樣的窗口結構</text>
+  <text x="52" y="500" class="mono">kh catchup → 做事 → kh submit</text>
+  <text x="52" y="520" class="s">提交標題寫著哪台電腦、哪個窗口送的</text>
+
+  <rect x="412" y="452" width="136" height="48" rx="24" fill="#F1EFE9" stroke="#B8B2A6"/>
+  <text x="480" y="481" text-anchor="middle" class="bb">遠端倉庫</text>
+  <path class="line" d="M372 476 H406" marker-end="url(#ah)"/>
+  <path class="line" d="M548 476 H582" marker-end="url(#ah)"/>
+
+  <rect x="588" y="420" width="340" height="112" rx="14" fill="#fff" stroke="#22252B" stroke-width="1.5"/>
+  <text x="608" y="450" class="h">主電腦</text>
+  <text x="608" y="476" class="b">一樣用 kh submit 送分支</text>
+  <text x="608" y="500" class="b">只有它能 <tspan class="mono">kh receive</tspan> 收進主線</text>
+  <text x="608" y="520" class="s">推主線、部署也只有它做，而且要你同意</text>
+
+  <!-- 會動的點 -->
+  <g>
+    <circle r="5" fill="#2563EB"><animateMotion dur="3s" repeatCount="indefinite" path="M316 239 H366"/></circle>
+    <circle r="5" fill="#2563EB"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M588 239 H642"/></circle>
+    <circle r="5" fill="#22252B"><animateMotion dur="4s" repeatCount="indefinite" path="M372 476 H406 M548 476 H582"/></circle>
+  </g>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="t d">
+  <title id="t">一張工單怎麼走：先規劃、先質問、你批准，先寫會失敗的測試再寫程式，獨立驗收、複查，你收下、你同意才合併</title>
+  <desc id="d">十個步驟，亮起來的框是現在走到哪一步。金色框是一定要你親口同意的步驟。</desc>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif; fill: #22252B; }
+    .n { font-size: 12px; font-weight: 700; fill: #fff; }
+    .who { font-size: 12px; fill: #5B6270; }
+    .b { font-size: 14px; font-weight: 700; }
+    .s { font-size: 12px; fill: #5B6270; }
+    .line { fill: none; stroke: #B8B2A6; stroke-width: 2; }
+    .hl { fill: none; stroke: #2563EB; stroke-width: 4; opacity: 0; animation: hl 10s infinite; }
+    @keyframes hl { 0% { opacity: 0; } 1% { opacity: 1; } 10% { opacity: 1; } 11% { opacity: 0; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .hl { animation: none; } }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#B8B2A6"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="418" rx="18" fill="#FAF8F3" stroke="#E6E1D6" stroke-width="2"/>
+  <text x="32" y="44" font-size="20" font-weight="700">一張工單怎麼走</text>
+  <text x="32" y="68" class="s">每一棒都由總控派工；任何一關沒過就退回重做，不會往下走。金色 = 一定要你親口同意</text>
+
+  <!-- 箭頭 -->
+  <path class="line" d="M192 135 H212" marker-end="url(#ah)"/><path class="line" d="M376 135 H396" marker-end="url(#ah)"/>
+  <path class="line" d="M560 135 H580" marker-end="url(#ah)"/><path class="line" d="M744 135 H764" marker-end="url(#ah)"/>
+  <path class="line" d="M848 182 V232" marker-end="url(#ah)"/>
+  <path class="line" d="M768 285 H748" marker-end="url(#ah)"/><path class="line" d="M584 285 H564" marker-end="url(#ah)"/>
+  <path class="line" d="M400 285 H380" marker-end="url(#ah)"/><path class="line" d="M216 285 H196" marker-end="url(#ah)"/>
+
+  <!-- 第一排 1~5 -->
+  <g>
+    <rect x="32" y="90" width="160" height="90" rx="12" fill="#fff" stroke="#059669" stroke-width="1.5"/>
+    <circle cx="52" cy="110" r="11" fill="#059669"/><text x="52" y="114" text-anchor="middle" class="n">1</text>
+    <text x="70" y="114" class="who">開工單規劃師</text>
+    <text x="48" y="144" class="b">寫工單</text><text x="48" y="166" class="s">驗收條件、測試計畫</text>
+    <rect class="hl" x="30" y="88" width="164" height="94" rx="13" style="animation-delay:0s"/>
+  </g>
+  <g>
+    <rect x="216" y="90" width="160" height="90" rx="12" fill="#fff" stroke="#EA580C" stroke-width="1.5"/>
+    <circle cx="236" cy="110" r="11" fill="#EA580C"/><text x="236" y="114" text-anchor="middle" class="n">2</text>
+    <text x="254" y="114" class="who">程式產品經理</text>
+    <text x="232" y="144" class="b">工單質問</text><text x="232" y="166" class="s">有洞就退回規劃師</text>
+    <rect class="hl" x="214" y="88" width="164" height="94" rx="13" style="animation-delay:1s"/>
+  </g>
+  <g>
+    <rect x="400" y="90" width="160" height="90" rx="12" fill="#FFF7E0" stroke="#D99A00" stroke-width="2"/>
+    <circle cx="420" cy="110" r="11" fill="#D99A00"/><text x="420" y="114" text-anchor="middle" class="n">3</text>
+    <text x="438" y="114" class="who">你</text>
+    <text x="416" y="144" class="b">批准這張工單</text><text x="416" y="166" class="s">你的原話被記下來</text>
+    <rect class="hl" x="398" y="88" width="164" height="94" rx="13" style="animation-delay:2s"/>
+  </g>
+  <g>
+    <rect x="584" y="90" width="160" height="90" rx="12" fill="#fff" stroke="#CA8A04" stroke-width="1.5"/>
+    <circle cx="604" cy="110" r="11" fill="#CA8A04"/><text x="604" y="114" text-anchor="middle" class="n">4</text>
+    <text x="622" y="114" class="who">副工程師</text>
+    <text x="600" y="144" class="b">先寫測試：紅</text><text x="600" y="166" class="s">功能還沒做，所以失敗</text>
+    <rect class="hl" x="582" y="88" width="164" height="94" rx="13" style="animation-delay:3s"/>
+  </g>
+  <g>
+    <rect x="768" y="90" width="160" height="90" rx="12" fill="#fff" stroke="#DB2777" stroke-width="1.5"/>
+    <circle cx="788" cy="110" r="11" fill="#DB2777"/><text x="788" y="114" text-anchor="middle" class="n">5</text>
+    <text x="806" y="114" class="who">主工程師 / 前端</text>
+    <text x="784" y="144" class="b">寫程式：綠</text><text x="784" y="166" class="s">只改工單範圍裡的檔</text>
+    <rect class="hl" x="766" y="88" width="164" height="94" rx="13" style="animation-delay:4s"/>
+  </g>
+
+  <!-- 第二排 6~10（右到左） -->
+  <g>
+    <rect x="768" y="240" width="160" height="90" rx="12" fill="#fff" stroke="#CA8A04" stroke-width="1.5"/>
+    <circle cx="788" cy="260" r="11" fill="#CA8A04"/><text x="788" y="264" text-anchor="middle" class="n">6</text>
+    <text x="806" y="264" class="who">副工程師</text>
+    <text x="784" y="294" class="b">獨立驗收</text><text x="784" y="316" class="s">乾淨地重跑一次</text>
+    <rect class="hl" x="766" y="238" width="164" height="94" rx="13" style="animation-delay:5s"/>
+  </g>
+  <g>
+    <rect x="584" y="240" width="160" height="90" rx="12" fill="#fff" stroke="#0891B2" stroke-width="1.5"/>
+    <circle cx="604" cy="260" r="11" fill="#0891B2"/><text x="604" y="264" text-anchor="middle" class="n">7</text>
+    <text x="622" y="264" class="who">介面工單才有</text>
+    <text x="600" y="294" class="b">美術檢查</text><text x="600" y="316" class="s">不是做介面的人來看</text>
+    <rect class="hl" x="582" y="238" width="164" height="94" rx="13" style="animation-delay:6s"/>
+  </g>
+  <g>
+    <rect x="400" y="240" width="160" height="90" rx="12" fill="#fff" stroke="#EA580C" stroke-width="1.5"/>
+    <circle cx="420" cy="260" r="11" fill="#EA580C"/><text x="420" y="264" text-anchor="middle" class="n">8</text>
+    <text x="438" y="264" class="who">程式產品經理</text>
+    <text x="416" y="294" class="b">完成複查</text><text x="416" y="316" class="s">缺陷和優化建議</text>
+    <rect class="hl" x="398" y="238" width="164" height="94" rx="13" style="animation-delay:7s"/>
+  </g>
+  <g>
+    <rect x="216" y="240" width="160" height="90" rx="12" fill="#FFF7E0" stroke="#D99A00" stroke-width="2"/>
+    <circle cx="236" cy="260" r="11" fill="#D99A00"/><text x="236" y="264" text-anchor="middle" class="n">9</text>
+    <text x="254" y="264" class="who">你</text>
+    <text x="232" y="294" class="b">收下這張工單</text><text x="232" y="316" class="s">總控先給你看證據</text>
+    <rect class="hl" x="214" y="238" width="164" height="94" rx="13" style="animation-delay:8s"/>
+  </g>
+  <g>
+    <rect x="32" y="240" width="160" height="90" rx="12" fill="#FFF7E0" stroke="#D99A00" stroke-width="2"/>
+    <circle cx="52" cy="260" r="11" fill="#D99A00"/><text x="52" y="264" text-anchor="middle" class="n">10</text>
+    <text x="70" y="264" class="who">總控送分支，你</text>
+    <text x="48" y="294" class="b">同意才合併</text><text x="48" y="316" class="s">推上去要另外問你</text>
+    <rect class="hl" x="30" y="238" width="164" height="94" rx="13" style="animation-delay:9s"/>
+  </g>
+
+  <text x="32" y="372" class="s">證據只認指令寫下的紀錄（測試結果、複查紀錄），窗口自己說「測試都過了」不算。</text>
+  <text x="32" y="394" class="s">寫程式的不驗自己的程式，做介面的不檢查自己的介面。</text>
+</svg>

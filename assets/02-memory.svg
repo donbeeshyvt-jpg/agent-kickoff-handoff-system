@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="t d">
+  <title id="t">為什麼不會失憶：一般對話靠對話內容記事，這套系統每次開工都從檔案讀回來</title>
+  <desc id="d">左邊是一般 AI 對話被壓縮、換工具之後忘記；右邊是每個窗口開工跑 kh window claim，從檔案印出身分、進度、工單和記憶，再回報一行。</desc>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif; fill: #22252B; }
+    .h { font-size: 17px; font-weight: 700; }
+    .b { font-size: 14px; }
+    .s { font-size: 12px; fill: #5B6270; }
+    .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 13px; }
+    .line { fill: none; stroke: #B8B2A6; stroke-width: 2; }
+    .fade { animation: fade 6s ease-in-out infinite; }
+    .fade2 { animation: fade 6s ease-in-out infinite; animation-delay: .4s; }
+    .fade3 { animation: fade 6s ease-in-out infinite; animation-delay: .8s; }
+    @keyframes fade { 0%, 35% { opacity: 1; } 55%, 85% { opacity: .15; } 100% { opacity: 1; } }
+    .pop { animation: pop 6s ease-in-out infinite; }
+    @keyframes pop { 0%, 40% { opacity: 0; } 55%, 90% { opacity: 1; } 100% { opacity: 0; } }
+    .row { animation: row 6s ease-in-out infinite; opacity: 0; }
+    @keyframes row { 0% { opacity: 0; } 10%, 92% { opacity: 1; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .fade, .fade2, .fade3, .pop, .row { animation: none; opacity: 1; } }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#B8B2A6"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="498" rx="18" fill="#FAF8F3" stroke="#E6E1D6" stroke-width="2"/>
+
+  <!-- 左：一般對話 -->
+  <rect x="28" y="28" width="410" height="444" rx="14" fill="#fff" stroke="#E6E1D6"/>
+  <text x="52" y="62" class="h">一般的 AI 對話</text>
+  <text x="52" y="84" class="s">事情記在「對話」裡</text>
+  <g class="fade"><rect x="52" y="104" width="250" height="34" rx="17" fill="#EEF0F3"/><text x="70" y="126" class="b">我們的網站要用深色主題</text></g>
+  <g class="fade2"><rect x="130" y="148" width="284" height="34" rx="17" fill="#EAF0FE"/><text x="148" y="170" class="b">好，按鈕統一用圓角 8px</text></g>
+  <g class="fade3"><rect x="52" y="192" width="270" height="34" rx="17" fill="#EEF0F3"/><text x="70" y="214" class="b">登入頁先不要做第三方登入</text></g>
+  <path class="line" d="M233 240 V276" marker-end="url(#ah)"/>
+  <rect x="62" y="282" width="342" height="54" rx="10" fill="#FEF3F2" stroke="#F04438" stroke-dasharray="5 4"/>
+  <text x="233" y="305" text-anchor="middle" class="b">對話太長被壓縮・換了 AI・換了電腦</text>
+  <text x="233" y="325" text-anchor="middle" class="s">前面講好的事只剩摘要，或整段不見</text>
+  <path class="line" d="M233 340 V372" marker-end="url(#ah)"/>
+  <g class="pop"><rect x="92" y="380" width="282" height="40" rx="20" fill="#FEF3F2"/><text x="233" y="406" text-anchor="middle" class="b">「我們剛剛講到哪？」</text></g>
+  <text x="233" y="446" text-anchor="middle" class="s">你只好再講一次規矩、再交代一次進度</text>
+
+  <!-- 右：這套系統 -->
+  <rect x="462" y="28" width="470" height="444" rx="14" fill="#fff" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="486" y="62" class="h">這套系統</text>
+  <text x="486" y="84" class="s">事情記在「專案的檔案」裡，每次開工從檔案讀回來</text>
+  <rect x="486" y="102" width="422" height="40" rx="8" fill="#22252B"/>
+  <text x="502" y="127" class="mono" style="fill:#E5E7EB">kh window claim frontend-engineer</text>
+  <path class="line" d="M697 146 V170" marker-end="url(#ah)"/>
+  <rect x="486" y="176" width="422" height="210" rx="10" fill="#F6F8FE" stroke="#C7D5FB"/>
+  <text x="502" y="200" class="s">當場從檔案印進對話的「開工簡報」</text>
+  <g class="b">
+    <g class="row" style="animation-delay:0s"><text x="502" y="228">【你是誰】前端工程師，能改哪些檔、不做什麼</text></g>
+    <g class="row" style="animation-delay:.25s"><text x="502" y="254">【你跟其他角色的關係】誰派工、誰驗你</text></g>
+    <g class="row" style="animation-delay:.5s"><text x="502" y="280">【做到哪】你上次留下的交接</text></g>
+    <g class="row" style="animation-delay:.75s"><text x="502" y="306">【手上的工單】哪一張、輪到你做哪一棒</text></g>
+    <g class="row" style="animation-delay:1s"><text x="502" y="332">【你的記憶】踩過的坑、說好的規矩</text></g>
+    <g class="row" style="animation-delay:1.25s"><text x="502" y="358">【必讀清單】每一份都要用讀檔工具讀完</text></g>
+  </g>
+  <path class="line" d="M697 390 V414" marker-end="url(#ah)"/>
+  <rect x="486" y="420" width="422" height="36" rx="18" fill="#E8F6F0" stroke="#059669"/>
+  <text x="697" y="443" text-anchor="middle" class="b">回報一行【開工】，接著上次的進度做</text>
+</svg>
